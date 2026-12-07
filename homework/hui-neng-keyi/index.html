@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка: 会 · 能 · 可以</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный репетитор - коротко, по делу, по-доброму
+   IDEA: рабочая тетрадь 练习本, которую проверяют красной ручкой учителя
+   PICTURE: три вопроса-развилки 会 / 能 / 可以 и фраза 我会游泳，但是今天不能游泳 с разметкой
+   COLOUR and TYPE: бежевый школы #ECCFB0, бордовые «чернила» #A30719, бумага; Onest + Noto Sans SC
+   LAYOUT: одна колонка до 880px, липкая панель разделов с кнопкой пиньиня */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF4EC,#181011);--paper:light-dark(#FFFDF9,#231617);
+--field:light-dark(#ECCFB0,#3a2321);--field2:light-dark(#F6E6D5,#2d1c1c);
+--ink:light-dark(#2A1416,#F4E7DA);--mute:light-dark(#76564F,#C2A698);
+--acc:light-dark(#A30719,#FF8592);--head:#A30719;--headink:#FBEBDC;
+--line:light-dark(rgba(163,7,25,.16),rgba(255,133,146,.22));
+--ok:light-dark(#2B6A42,#8BD6A3);--okbg:light-dark(#E2F1E5,#1c3324);
+--wr:light-dark(#A30719,#FF8F9A);--wrbg:light-dark(#FBE4E2,#3e1619);
+--al:light-dark(#83560A,#F0C273);--albg:light-dark(#FAEED4,#3a2b13);
+--zh:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+--ru:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--ru);overflow-x:clip}
+ruby{font-family:var(--zh);ruby-position:over}
+rt{font:500 .56em/1 var(--ru);color:var(--mute);letter-spacing:0}
+body.py main ruby{margin-inline:.07em}
+h2 rt,.c-zh rt,.f-zh rt,.top h1 rt{font-size:.36em}
+.nw{white-space:nowrap}
+body:not(.py) rt{display:none}
+body.py main p,body.py .rule span,body.py .chip{line-height:2.35}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--head);color:var(--headink);padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,40px)}
+.top .k{margin:0 0 6px;font-weight:500;opacity:.8}
+.top h1{margin:0;font:700 clamp(34px,6vw,52px)/1.15 var(--zh);text-wrap:balance}
+.top h1 rt{color:#F2C9C0}
+.top .sub{max-width:62ch;margin:14px 0 0;font-size:17px;opacity:.92}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links a{flex:none;padding:8px 11px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.links a:hover{background:var(--field2)}
+.links a.p{font-family:var(--zh);font-weight:700;color:var(--acc)}
+.tog{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:600 15px var(--ru);cursor:pointer}
+.tog[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.tot{flex:none;font-size:14px;color:var(--mute);white-space:nowrap}
+@media (max-width:600px){.tot{display:none}}
+.field{background:var(--field);padding:clamp(28px,4vw,52px) 0}
+.pn{margin:0;color:var(--mute);font-weight:500}
+h2{margin:2px 0 18px;font:700 clamp(30px,5vw,44px)/1.1 var(--zh)}
+h2 small{display:block;margin-top:6px;font:500 18px/1.3 var(--ru);color:var(--mute)}
+.lead p{margin:0 0 18px;max-width:66ch;font-size:17px}
+.formula{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin:6px 0 22px}
+.f-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 22px;border-radius:18px;background:var(--paper)}
+.f-zh{font:700 clamp(44px,9vw,76px)/1.05 var(--zh)}
+.f-ru{font-size:14px;text-align:center;color:var(--mute);line-height:1.3}
+.f-res .f-zh{color:var(--acc)}
+.f-sum{background:var(--head);color:var(--headink)}.f-sum .f-ru{color:#F2C9C0}.f-sum rt{color:#F2C9C0}
+.f-op{align-self:center;font:500 34px var(--ru);color:var(--mute)}
+@media (max-width:600px){.formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.25fr);gap:6px}.f-cell{padding:12px 6px;border-radius:14px}.f-zh{font-size:40px}.f-ru{font-size:13px}.f-op{font-size:22px}}
+.rules{display:grid;gap:8px}
+.rule{display:grid;grid-template-columns:6.5em minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:baseline;background:var(--paper);padding:12px 16px;border-radius:12px}
+.r-k{font-weight:700;color:var(--acc)}
+.r-e{font-family:var(--zh);font-size:18px}
+s.no{display:inline-block;margin-left:8px;color:var(--mute);text-decoration-color:var(--wr);text-decoration-thickness:2px}
+s.no::before{content:"нельзя: ";font:13px var(--ru);text-decoration:none;display:inline-block;margin-right:2px}
+@media (max-width:640px){.rule{grid-template-columns:1fr;gap:2px}}
+h3.sub{margin:26px 0 12px;font:700 20px var(--ru)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.card{background:var(--paper);border-radius:14px;padding:14px 16px}
+.card.wide{grid-column:span 2}
+@media (max-width:520px){.card.wide{grid-column:auto}}
+.card p{margin:4px 0 0;font-size:15.5px;line-height:1.45}
+.c-zh{display:block;font:700 30px/1.15 var(--zh);color:var(--acc)}
+.c-ex{font-family:var(--zh);font-size:17px!important;color:var(--ink)}
+.contrast{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,28px);margin:0 0 18px}
+.ct-zh{margin:0 0 12px;font:500 clamp(26px,5vw,40px)/1.4 var(--zh)}
+mark{background:none;color:inherit;border-radius:8px;padding:0 4px}
+mark.m1{background:var(--okbg);color:var(--ok)}mark.m2{background:var(--wrbg);color:var(--wr)}
+.ct-keys p{margin:4px 0;font-size:16px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.d1{background:var(--ok)}.d2{background:var(--wr)}
+.neg{margin:14px 0 0;background:var(--paper);border-radius:14px;padding:14px 16px}
+.neg-t{margin:0 0 6px!important;font-weight:700}
+.neg-row{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--zh);font-size:18px}
+.neg-row .hl{color:var(--acc);font-weight:700}
+.note{margin:14px 0 0;color:var(--mute);font-size:15.5px}
+.exs{padding-block:clamp(22px,3vw,40px);display:grid;gap:22px}
+.ex{background:var(--paper);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 1px 0 var(--line)}
+.ex h3{margin:0;font:700 22px/1.3 var(--ru)}
+.ex-zh{margin-left:6px;font:500 20px var(--zh);color:var(--acc)}
+.ex-i{margin:6px 0 12px;color:var(--mute)}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:3px 12px;border-radius:999px;background:var(--field2);font:500 18px var(--zh)}
+.items{margin-top:16px;display:grid;gap:4px}
+.it{display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:8px 0;border-top:1px dashed var(--line)}
+.it.dlg{grid-template-columns:minmax(0,1fr);padding:4px 0;border:0}
+.no-i{color:var(--mute);font-size:15px;padding-top:6px}
+.ln{margin:0;display:flex;gap:10px;align-items:baseline;font:400 19.5px/2 var(--zh)}
+.sp{flex:none;width:1.7em;height:1.7em;display:inline-grid;place-items:center;border-radius:50%;background:var(--field2);font:700 14px var(--ru);color:var(--mute);transform:translateY(-2px)}
+select.bl{appearance:none;-webkit-appearance:none;font:500 19px var(--zh);color:var(--acc);background:var(--field2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B07A74' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center;border:0;border-bottom:2px solid var(--acc);border-radius:8px 8px 3px 3px;height:40px;min-width:3.2em;padding:0 24px 0 10px;margin:0 3px;cursor:pointer;vertical-align:middle;text-align:center}
+select.bl:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select.bl.s-right{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+select.bl.s-ok{background:var(--albg);color:var(--al);border-color:var(--al)}
+select.bl.s-wrong{background:var(--wrbg);color:var(--wr);border-color:var(--wr)}
+select.bl.s-empty{border-bottom-style:dashed;border-color:var(--al)}
+.fb:empty{display:none}
+.fb{display:grid;gap:6px;margin:6px 0 4px}
+.nt{border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.5}
+.nt.w{background:var(--wrbg)}.nt.o{background:var(--albg)}.nt.e{background:var(--field2)}
+.nt .cx{display:block;margin-bottom:4px;font:18px/1.6 var(--zh)}
+.nt del{color:var(--mute);text-decoration-color:var(--wr);text-decoration-thickness:2px}
+.nt ins{text-decoration:none;font-weight:700;color:var(--ok);margin-left:4px}
+.nt .tg{font-weight:700;margin-right:4px}
+.nt.w .tg{color:var(--wr)}.nt.o .tg{color:var(--al)}
+.ex-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.btn{height:44px;padding:0 20px;border-radius:12px;font:600 16px var(--ru);cursor:pointer;border:1.5px solid var(--acc)}
+.btn:focus-visible,.tog:focus-visible,.links a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chk{background:var(--head);color:var(--headink);border-color:var(--head)}
+.rst{background:transparent;color:var(--acc)}
+.rst.arm{background:var(--wrbg)}
+.sc{margin-left:auto;font-weight:600;color:var(--mute)}
+.sc.done{color:var(--ink)}
+.sum h2{font-family:var(--ru)}
+.srows{display:grid;gap:6px;margin:0 0 18px}
+.srow{display:flex;justify-content:space-between;gap:10px;background:var(--paper);padding:12px 16px;border-radius:12px}
+.srow b{white-space:nowrap}
+.srow .z{font-family:var(--zh)}
+#copyt{width:100%;min-height:180px;margin-top:12px;font:15px/1.5 var(--ru);padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.cmsg{margin-left:10px;color:var(--ok);font-weight:600}
+footer.end{padding:22px 0 40px;color:var(--mute);font-size:14px}
+
+.hint{font:italic 14px var(--ru);color:var(--mute);margin-left:6px}
+.nt.r{background:var(--okbg)}.nt.r .tg{color:var(--ok)}
+.nt .smp{display:block;margin-top:6px;font:18px/1.9 var(--zh)}
+.nt .smp b{font:600 14px var(--ru);color:var(--mute);margin-right:6px}
+body.py .nt .smp{line-height:2.4}
+body:not(.py) .nt rt{display:none}
+.ru-q{margin:0 0 8px;font-size:17.5px;font-weight:500}
+.zh-q{margin-bottom:6px}
+.ti{width:100%;display:block;font:400 20px/1.5 var(--zh);color:var(--ink);background:var(--field2);border:1.5px solid transparent;border-bottom:2px solid var(--mute);border-radius:10px;padding:9px 12px;resize:vertical}
+.ti:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ti::placeholder{color:var(--mute);font:15px var(--ru)}
+.ti.s-right{background:var(--okbg);border-color:var(--ok)}
+.ti.s-close{background:var(--albg);border-color:var(--al)}
+.ti.s-wrong{background:var(--wrbg);border-color:var(--wr)}
+.ti.s-empty{border-bottom-style:dashed;border-color:var(--al)}
+.it.num .it-b{display:grid;gap:4px}
+.pick{display:grid;gap:8px;margin:18px 0 0}
+.pk{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);padding:12px 16px;border-radius:12px}
+.pk .q{font-weight:500}
+.pk .a{font:700 26px var(--zh);color:var(--acc);text-align:center}
+.vocab{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--zh);font-size:18px}
+.vocab .v b{color:var(--acc)}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="k">Домашнее задание</p>
+<h1><ruby>会<rt>huì</rt></ruby> · <ruby>能<rt>néng</rt></ruby> · <ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby></h1>
+<p class="sub">Модальные глаголы и спорт. Сначала короткая шпаргалка, потом 4 упражнения. В первых двух выбираешь вариант, в третьем и четвертом пишешь сама иероглифами и жмешь «Проверить»</p>
+</div></header>
+<nav class="bar" aria-label="Разделы"><div class="wrap">
+<div class="links">
+<a class="p" href="#p1">Шпаргалка</a><a href="#e1">Упр. 1</a><a href="#e2">Упр. 2</a><a href="#e3">Упр. 3</a><a href="#e4">Упр. 4</a><a href="#sum">Итог</a>
+</div>
+<button id="pyb" class="tog" type="button" aria-pressed="false">Пиньинь</button>
+<span id="tot" class="tot"></span>
+</div></nav>
+<main>
+<section id="p1">
+<div class="field"><div class="wrap">
+<p class="pn">Шпаргалка</p>
+<h2><ruby>能<rt>néng</rt></ruby><ruby>愿<rt>yuàn</rt></ruby><ruby>动<rt>dòng</rt></ruby><ruby>词<rt>cí</rt></ruby><small>модальные глаголы</small></h2>
+<div class="lead">
+<p>Все три слова по-русски часто переводятся как «могу», поэтому их легко перепутать. Модальный глагол стоит <b>перед основным глаголом</b>, а отрицание у всех трех через <ruby>不<rt>bù</rt></ruby></p>
+</div>
+<div class="contrast" aria-label="我会游泳，但是今天不能游泳">
+  <p class="ct-zh"><ruby>我<rt>wǒ</rt></ruby><mark class="m1"><ruby>会<rt>huì</rt></ruby></mark><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>今<rt>jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><mark class="m2"><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby></mark><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。</p>
+  <div class="ct-keys">
+    <p><span class="dot d1"></span><b><ruby>会<rt>huì</rt></ruby></b> - умею плавать, этому научилась</p>
+    <p><span class="dot d2"></span><b><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby></b> - но сегодня не получится: нет времени, болит голова, бассейн закрыт</p>
+  </div>
+</div>
+<div class="cards">
+  <div class="card wide"><b class="c-zh"><ruby>会<rt>huì</rt></ruby></b><p><b>умею</b> - навык, которому научился. Отрицание <ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby></p><p class="c-ex"><ruby>我<rt>wǒ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>篮<rt>lán</rt></ruby><ruby>球<rt>qiú</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>踢<rt>tī</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby>。</p></div>
+  <div class="card wide"><b class="c-zh"><ruby>能<rt>néng</rt></ruby></b><p><b>могу</b> - позволяют обстоятельства: есть время, силы, место. Отрицание <ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby></p><p class="c-ex"><ruby>今<rt>jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>忙<rt>máng</rt></ruby>，<ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>体<rt>tǐ</rt></ruby><ruby>育<rt>yù</rt></ruby><ruby>场<rt>chǎng</rt></ruby>。</p></div>
+  <div class="card wide"><b class="c-zh"><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby></b><p><b>можно</b> - разрешение. Спрашиваем «можно?» через <ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby>, а запрет - <ruby>不<rt>bù</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby> или <ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby></p><p class="c-ex"><ruby>这<rt>zhè</rt></ruby><ruby>里<rt>lǐ</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby><ruby>吗<rt>ma</rt></ruby>？<br><ruby>这<rt>zhè</rt></ruby><ruby>里<rt>lǐ</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。</p></div>
+</div>
+<div class="pick" aria-label="Как выбрать">
+  <div class="pk"><span class="a"><ruby>会<rt>huì</rt></ruby></span><span class="q">Этому учились? Это навык?</span></div>
+  <div class="pk"><span class="a"><ruby>能<rt>néng</rt></ruby></span><span class="q">Получится сейчас, хватает времени и сил?</span></div>
+  <div class="pk"><span class="a"><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby></span><span class="q">Разрешено? Спрашиваем разрешение?</span></div>
+</div>
+<div class="neg">
+  <p class="neg-t">Спорт: какой глагол</p>
+  <div class="vocab">
+    <span class="v"><b><ruby>打<rt>dǎ</rt></ruby></b><ruby>篮<rt>lán</rt></ruby><ruby>球<rt>qiú</rt></ruby> баскетбол</span><span class="v"><b><ruby>打<rt>dǎ</rt></ruby></b><ruby>网<rt>wǎng</rt></ruby><ruby>球<rt>qiú</rt></ruby> теннис</span><span class="v"><b><ruby>打<rt>dǎ</rt></ruby></b><ruby>乒<rt>pīng</rt></ruby><ruby>乓<rt>pāng</rt></ruby><ruby>球<rt>qiú</rt></ruby> настольный теннис</span>
+    <span class="v"><b><ruby>踢<rt>tī</rt></ruby></b><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby> футбол</span><span class="v"><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby> плавать</span><span class="v"><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby> танцевать</span><span class="v"><ruby>运<rt>yùn</rt></ruby><ruby>动<rt>dòng</rt></ruby> заниматься спортом</span>
+  </div>
+</div>
+<p class="note">Мяч руками - <ruby>打<rt>dǎ</rt></ruby>, футбол ногами - <ruby>踢<rt>tī</rt></ruby>. Вопрос можно задать с <ruby>吗<rt>ma</rt></ruby>: <ruby>你<rt>nǐ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby><ruby>吗<rt>ma</rt></ruby>？ - или повтором: <ruby>你<rt>nǐ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>？ Во втором случае <ruby>吗<rt>ma</rt></ruby> уже не нужен</p>
+</div></div>
+<div class="wrap exs">
+<section class="ex" id="e1" data-ex="e1">
+<header class="ex-h"><h3>Упражнение 1 <span class="ex-zh"><ruby>选<rt>xuǎn</rt></ruby><ruby>词<rt>cí</rt></ruby><ruby>填<rt>tián</rt></ruby><ruby>空<rt>kòng</rt></ruby></span></h3><p class="ex-i">Вставь 会, 能 или 可以. Слова повторяются. Где-то подходят два варианта - тогда засчитывается любой из них</p>
+<div class="bank" aria-label="Слова для вставки"><span class="chip"><ruby>会<rt>huì</rt></ruby></span><span class="chip"><ruby>能<rt>néng</rt></ruby></span><span class="chip"><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby></span></div></header>
+<div class="items"><div class="it num" data-i="0"><span class="no-i">(1)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>我<rt>wǒ</rt></ruby><select class="bl" id="e1-0-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>欢<rt>huan</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="1"><span class="no-i">(2)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>你<rt>nǐ</rt></ruby><select class="bl" id="e1-1-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>打<rt>dǎ</rt></ruby><ruby>篮<rt>lán</rt></ruby><ruby>球<rt>qiú</rt></ruby><ruby>吗<rt>ma</rt></ruby>？<ruby>我<rt>wǒ</rt></ruby><ruby>们<rt>men</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>吧<rt>ba</rt></ruby>！</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="2"><span class="no-i">(3)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>这<rt>zhè</rt></ruby><ruby>里<rt>lǐ</rt></ruby><ruby>不<rt>bù</rt></ruby><select class="bl" id="e1-2-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>踢<rt>tī</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="3"><span class="no-i">(4)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>他<rt>tā</rt></ruby><select class="bl" id="e1-3-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby>，<ruby>也<rt>yě</rt></ruby><select class="bl" id="e1-3-1" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>唱<rt>chàng</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>歌<rt>gē</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="4"><span class="no-i">(5)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>今<rt>jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bù</rt></ruby><select class="bl" id="e1-4-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>去<rt>qù</rt></ruby><ruby>体<rt>tǐ</rt></ruby><ruby>育<rt>yù</rt></ruby><ruby>场<rt>chǎng</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>没<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>间<rt>jiān</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="5"><span class="no-i">(6)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>你<rt>nǐ</rt></ruby><select class="bl" id="e1-5-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>跟<rt>gēn</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby><ruby>比<rt>bǐ</rt></ruby><ruby>赛<rt>sài</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="6"><span class="no-i">(7)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>马<rt>mǎ</rt></ruby><ruby>克<rt>kè</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>他<rt>tā</rt></ruby><select class="bl" id="e1-6-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>打<rt>dǎ</rt></ruby><ruby>网<rt>wǎng</rt></ruby><ruby>球<rt>qiú</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="7"><span class="no-i">(8)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>我<rt>wǒ</rt></ruby><ruby>妹<rt>mèi</rt></ruby><ruby>妹<rt>mei</rt></ruby><select class="bl" id="e1-7-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby>，<ruby>她<rt>tā</rt></ruby><ruby>跳<rt>tiào</rt></ruby><ruby>得<rt>de</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>好<rt>hǎo</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="8"><span class="no-i">(9)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>明<rt>míng</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>们<rt>men</rt></ruby><select class="bl" id="e1-8-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>去<rt>qù</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="9"><span class="no-i">(10)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>我<rt>wǒ</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>学<rt>xué</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>篮<rt>lán</rt></ruby><ruby>球<rt>qiú</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>还<rt>hái</rt></ruby><ruby>不<rt>bù</rt></ruby><select class="bl" id="e1-9-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>打<rt>dǎ</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div></div>
+<footer class="ex-f"><button class="btn chk" type="button">Проверить</button><button class="btn rst" type="button">Сбросить</button><span class="sc" aria-live="polite">11 пропусков</span></footer>
+</section>
+<section class="ex" id="e2" data-ex="e2">
+<header class="ex-h"><h3>Упражнение 2 <span class="ex-zh"><ruby>选<rt>xuǎn</rt></ruby><ruby>择<rt>zé</rt></ruby></span></h3><p class="ex-i">В каждом предложении выбери один из двух вариантов</p></header>
+<div class="items"><div class="it num" data-i="0"><span class="no-i">(1)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>我<rt>wǒ</rt></ruby><select class="bl" id="e2-0-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>说<rt>shuō</rt></ruby><ruby>英<rt>yīng</rt></ruby><ruby>语<rt>yǔ</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>说<rt>shuō</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>文<rt>wén</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="1"><span class="no-i">(2)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>你<rt>nǐ</rt></ruby><ruby>今<rt>jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><select class="bl" id="e2-1-0" aria-label="Пропуск"><option value="">　</option><option value="能" data-py="néng">能</option><option value="会" data-py="huì">会</option></select><ruby>跟<rt>gēn</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>体<rt>tǐ</rt></ruby><ruby>育<rt>yù</rt></ruby><ruby>场<rt>chǎng</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="2"><span class="no-i">(3)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>这<rt>zhè</rt></ruby><ruby>里<rt>lǐ</rt></ruby><ruby>不<rt>bù</rt></ruby><select class="bl" id="e2-2-0" aria-label="Пропуск"><option value="">　</option><option value="可以" data-py="kě yǐ">可以</option><option value="会" data-py="huì">会</option></select><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="3"><span class="no-i">(4)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>他<rt>tā</rt></ruby><select class="bl" id="e2-3-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="能" data-py="néng">能</option></select><ruby>打<rt>dǎ</rt></ruby><ruby>乒<rt>pīng</rt></ruby><ruby>乓<rt>pāng</rt></ruby><ruby>球<rt>qiú</rt></ruby>，<ruby>他<rt>tā</rt></ruby><ruby>学<rt>xué</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>三<rt>sān</rt></ruby><ruby>年<rt>nián</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="4"><span class="no-i">(5)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>我<rt>wǒ</rt></ruby><ruby>今<rt>jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>忙<rt>máng</rt></ruby>，<ruby>不<rt>bù</rt></ruby><select class="bl" id="e2-4-0" aria-label="Пропуск"><option value="">　</option><option value="能" data-py="néng">能</option><option value="会" data-py="huì">会</option></select><ruby>去<rt>qù</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>比<rt>bǐ</rt></ruby><ruby>赛<rt>sài</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="5"><span class="no-i">(6)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>你<rt>nǐ</rt></ruby><select class="bl" id="e2-5-0" aria-label="Пропуск"><option value="">　</option><option value="可以" data-py="kě yǐ">可以</option><option value="会" data-py="huì">会</option></select><ruby>在<rt>zài</rt></ruby><ruby>这<rt>zhè</rt></ruby><ruby>里<rt>lǐ</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>篮<rt>lán</rt></ruby><ruby>球<rt>qiú</rt></ruby><ruby>吗<rt>ma</rt></ruby>？ <span class="hint">(спрашиваем о разрешении)</span></span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="6"><span class="no-i">(7)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>我<rt>wǒ</rt></ruby><ruby>妹<rt>mèi</rt></ruby><ruby>妹<rt>mei</rt></ruby><ruby>五<rt>wǔ</rt></ruby><ruby>岁<rt>suì</rt></ruby><ruby>了<rt>le</rt></ruby>，<ruby>她<rt>tā</rt></ruby><select class="bl" id="e2-6-0" aria-label="Пропуск"><option value="">　</option><option value="会" data-py="huì">会</option><option value="可以" data-py="kě yǐ">可以</option></select><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。</span></p><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="7"><span class="no-i">(8)</span><div class="it-b"><p class="ln"><span class="tx"><ruby>明<rt>míng</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>下<rt>xià</rt></ruby><ruby>午<rt>wǔ</rt></ruby><ruby>你<rt>nǐ</rt></ruby><select class="bl" id="e2-7-0" aria-label="Пропуск"><option value="">　</option><option value="能" data-py="néng">能</option><option value="会" data-py="huì">会</option></select><ruby>去<rt>qù</rt></ruby><ruby>运<rt>yùn</rt></ruby><ruby>动<rt>dòng</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</span></p><div class="fb" aria-live="polite"></div></div></div></div>
+<footer class="ex-f"><button class="btn chk" type="button">Проверить</button><button class="btn rst" type="button">Сбросить</button><span class="sc" aria-live="polite">8 пропусков</span></footer>
+</section>
+<section class="ex" id="e3" data-ex="e3">
+<header class="ex-h"><h3>Упражнение 3 <span class="ex-zh"><ruby>翻<rt>fān</rt></ruby><ruby>译<rt>yì</rt></ruby></span></h3><p class="ex-i">Переведи на китайский. Пиши иероглифами, знаки препинания можно не ставить. Если твой вариант не совпал с образцом, это не всегда ошибка - сравни и оставь как есть, преподаватель посмотрит</p></header>
+<div class="items"><div class="it num" data-i="0"><span class="no-i">(1)</span><div class="it-b"><p class="ru-q">Я умею плавать</p><input class="ti" id="e3-0" type="text" lang="zh" autocomplete="off" spellcheck="false" placeholder="Пиши иероглифами" aria-label="Перевод: Я умею плавать"><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="1"><span class="no-i">(2)</span><div class="it-b"><p class="ru-q">Он не умеет танцевать</p><input class="ti" id="e3-1" type="text" lang="zh" autocomplete="off" spellcheck="false" placeholder="Пиши иероглифами" aria-label="Перевод: Он не умеет танцевать"><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="2"><span class="no-i">(3)</span><div class="it-b"><p class="ru-q">Ты умеешь играть в футбол?</p><input class="ti" id="e3-2" type="text" lang="zh" autocomplete="off" spellcheck="false" placeholder="Пиши иероглифами" aria-label="Перевод: Ты умеешь играть в футбол?"><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="3"><span class="no-i">(4)</span><div class="it-b"><p class="ru-q">Ты можешь завтра пойти со мной смотреть футбольный матч?</p><input class="ti" id="e3-3" type="text" lang="zh" autocomplete="off" spellcheck="false" placeholder="Пиши иероглифами" aria-label="Перевод: Ты можешь завтра пойти со мной смотреть футбольный матч?"><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="4"><span class="no-i">(5)</span><div class="it-b"><p class="ru-q">Сегодня я не могу заниматься спортом, у меня нет времени</p><input class="ti" id="e3-4" type="text" lang="zh" autocomplete="off" spellcheck="false" placeholder="Пиши иероглифами" aria-label="Перевод: Сегодня я не могу заниматься спортом, у меня нет времени"><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="5"><span class="no-i">(6)</span><div class="it-b"><p class="ru-q">Он умеет плавать, но не умеет играть в настольный теннис</p><input class="ti" id="e3-5" type="text" lang="zh" autocomplete="off" spellcheck="false" placeholder="Пиши иероглифами" aria-label="Перевод: Он умеет плавать, но не умеет играть в настольный теннис"><div class="fb" aria-live="polite"></div></div></div></div>
+<footer class="ex-f"><button class="btn chk" type="button">Проверить</button><button class="btn rst" type="button">Сбросить</button><span class="sc" aria-live="polite">6 предложений</span></footer>
+</section>
+<section class="ex" id="e4" data-ex="e4">
+<header class="ex-h"><h3>Упражнение 4 <span class="ex-zh"><ruby>回<rt>huí</rt></ruby><ruby>答<rt>dá</rt></ruby><ruby>问<rt>wèn</rt></ruby><ruby>题<rt>tí</rt></ruby></span></h3><p class="ex-i">Ответь на вопросы о себе полным предложением. Правильного ответа тут нет, проверка только подскажет, все ли на месте. Ответы попадут в итог для преподавателя</p></header>
+<div class="items"><div class="it num" data-i="0"><span class="no-i">(1)</span><div class="it-b"><p class="ln zh-q"><ruby>你<rt>nǐ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</p><textarea class="ti" id="e4-0" rows="2" lang="zh" spellcheck="false" placeholder="我…" aria-label="Ответ на вопрос 你会游泳吗？"></textarea><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="1"><span class="no-i">(2)</span><div class="it-b"><p class="ln zh-q"><ruby>你<rt>nǐ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>篮<rt>lán</rt></ruby><ruby>球<rt>qiú</rt></ruby><ruby>还<rt>hái</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>踢<rt>tī</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby>？</p><textarea class="ti" id="e4-1" rows="2" lang="zh" spellcheck="false" placeholder="我…" aria-label="Ответ на вопрос 你会打篮球还是踢足球？"></textarea><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="2"><span class="no-i">(3)</span><div class="it-b"><p class="ln zh-q"><ruby>你<rt>nǐ</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>欢<rt>huan</rt></ruby><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby><ruby>吗<rt>ma</rt></ruby>？<ruby>你<rt>nǐ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</p><textarea class="ti" id="e4-2" rows="2" lang="zh" spellcheck="false" placeholder="我…" aria-label="Ответ на вопрос 你喜欢跳舞吗？你会跳舞吗？"></textarea><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="3"><span class="no-i">(4)</span><div class="it-b"><p class="ln zh-q"><ruby>你<rt>nǐ</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>每<rt>měi</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>做<rt>zuò</rt></ruby><ruby>运<rt>yùn</rt></ruby><ruby>动<rt>dòng</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</p><textarea class="ti" id="e4-3" rows="2" lang="zh" spellcheck="false" placeholder="我…" aria-label="Ответ на вопрос 你能每天做运动吗？"></textarea><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="4"><span class="no-i">(5)</span><div class="it-b"><p class="ln zh-q"><ruby>你<rt>nǐ</rt></ruby><ruby>周<rt>zhōu</rt></ruby><ruby>末<rt>mò</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>跟<rt>gēn</rt></ruby><ruby>朋<rt>péng</rt></ruby><ruby>友<rt>you</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>体<rt>tǐ</rt></ruby><ruby>育<rt>yù</rt></ruby><ruby>场<rt>chǎng</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</p><textarea class="ti" id="e4-4" rows="2" lang="zh" spellcheck="false" placeholder="我…" aria-label="Ответ на вопрос 你周末可以跟朋友一起去体育场吗？"></textarea><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="5"><span class="no-i">(6)</span><div class="it-b"><p class="ln zh-q"><ruby>你<rt>nǐ</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>学<rt>xué</rt></ruby><ruby>什<rt>shén</rt></ruby><ruby>么<rt>me</rt></ruby><ruby>运<rt>yùn</rt></ruby><ruby>动<rt>dòng</rt></ruby>？</p><textarea class="ti" id="e4-5" rows="2" lang="zh" spellcheck="false" placeholder="我…" aria-label="Ответ на вопрос 你想学什么运动？"></textarea><div class="fb" aria-live="polite"></div></div></div><div class="it num" data-i="6"><span class="no-i">(7)</span><div class="it-b"><p class="ln zh-q"><ruby>你<rt>nǐ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>网<rt>wǎng</rt></ruby><ruby>球<rt>qiú</rt></ruby><ruby>吗<rt>ma</rt></ruby>？<ruby>你<rt>nǐ</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>学<rt>xué</rt></ruby><ruby>吗<rt>ma</rt></ruby>？</p><textarea class="ti" id="e4-6" rows="2" lang="zh" spellcheck="false" placeholder="我…" aria-label="Ответ на вопрос 你会打网球吗？你想学吗？"></textarea><div class="fb" aria-live="polite"></div></div></div></div>
+<footer class="ex-f"><button class="btn chk" type="button">Проверить</button><button class="btn rst" type="button">Сбросить</button><span class="sc" aria-live="polite">7 вопросов</span></footer>
+</section>
+</div>
+</section>
+<section id="sum" class="field sum"><div class="wrap">
+<h2>Итог</h2>
+<div class="srows" id="srows"></div>
+<button id="copy" class="btn chk" type="button">Скопировать результат для преподавателя</button><span id="cmsg" class="cmsg" aria-live="polite"></span>
+<textarea id="copyt" readonly hidden aria-label="Текст результата"></textarea>
+</div></section>
+</main>
+<footer class="end"><div class="wrap">Ответы сохраняются в этом браузере - можно закрыть страницу и вернуться позже</div></footer>
+<script>
+{
+const EX = {"e1": {"kind": "choose", "name": "Упр. 1 (вставь слово)", "gen": {"会": "会 - «умею», навык, которому научился", "能": "能 - «могу», если позволяют обстоятельства: время, здоровье, место", "可以": "可以 - «можно», разрешение"}, "items": [{"t": "我[0]游泳，但是我不喜欢游泳。", "blanks": [{"ans": ["会"], "why": "Плавать - навык, которому учатся, поэтому 会: умею, но не люблю", "ok": {}, "wrong": {"能": "能 - «получится сейчас», это про обстоятельства. А тут речь о навыке", "可以": "可以 - «можно, разрешено». Тут никто ничего не разрешает, человек просто умеет"}}]}, {"t": "你[0]打篮球吗？我们一起去吧！", "blanks": [{"ans": ["会"], "why": "Спрашиваем, умеет ли друг играть: 你会打篮球吗？ - «Ты умеешь играть в баскетбол?»", "ok": {"能": "Если спрашиваешь, получится ли у друга сейчас (есть ли время, не болит ли нога), 能 тоже подходит. Но обычно тут спрашивают про умение - 会"}, "wrong": {"可以": "你可以打篮球吗 звучит как «тебе разрешают играть?». А мы спрашиваем про умение"}}]}, {"t": "这里不[0]踢足球。", "blanks": [{"ans": ["能", "可以"], "why": "Это правило места: здесь нельзя. Подходят и 不能, и 不可以", "ok": {}, "wrong": {"会": "不会 - «не умею». Но место ничего не умеет, тут запрет - 不能 или 不可以"}}]}, {"t": "他[0]跳舞，也[1]唱中文歌。", "blanks": [{"ans": ["会"], "why": "Танцевать - навык, ему учатся, поэтому 会", "ok": {}, "wrong": {}}, {"ans": ["会"], "why": "Петь песни на китайском - тоже умение. 也会 - «тоже умеет»", "ok": {}, "wrong": {}}]}, {"t": "今天我不[0]去体育场，我没有时间。", "blanks": [{"ans": ["能"], "why": "Нет времени - это обстоятельства, поэтому 不能: «не могу, не получается»", "ok": {}, "wrong": {"可以": "不可以 - «нельзя, запрещено». Тебе никто не запрещает, просто нет времени", "会": "不会 - «не умею». Ходить на стадион уметь не нужно, тут мешает нехватка времени"}}]}, {"t": "你[0]跟我一起去看足球比赛吗？", "blanks": [{"ans": ["能", "可以"], "why": "Спрашиваем, получится ли у друга пойти, - 能. С 可以 звучит чуть мягче, как «а можешь?» - тоже верно", "ok": {}, "wrong": {"会": "会 - про навык. Смотреть матч учиться не надо, мы спрашиваем, получится ли пойти"}}]}, {"t": "马克不会游泳，但是他[0]打网球。", "blanks": [{"ans": ["会"], "why": "Сравниваем два навыка: плавать не умеет, а в теннис играть умеет. В первой части 不会, значит, во второй 会", "ok": {}, "wrong": {"能": "能 - «получится сейчас». Но тут сравнение умений: 不会游泳 и 会打网球", "可以": "可以 - «можно». Речь не о разрешении, а о том, что Марк умеет"}}]}, {"t": "我妹妹[0]跳舞，她跳得很好。", "blanks": [{"ans": ["会"], "why": "Она умеет танцевать и делает это хорошо - это навык, поэтому 会", "ok": {}, "wrong": {}}]}, {"t": "明天我们[0]去游泳吗？", "blanks": [{"ans": ["能", "可以"], "why": "Спрашиваем, получится ли завтра поплавать, - 能. С 可以 вопрос звучит как «а можно нам завтра пойти?» - тоже верно", "ok": {}, "wrong": {"会": "会 - «умеем». Но вопрос не про умение плавать, а про то, получится ли пойти завтра"}}]}, {"t": "我想学打篮球，但是我还不[0]打。", "blanks": [{"ans": ["会"], "why": "Хочу научиться, но пока не умею - 还不会. Навыка еще нет", "ok": {}, "wrong": {"能": "不能 - «не могу из-за обстоятельств». А тут человек просто еще не научился", "可以": "不可以 - «нельзя». Играть ему никто не запрещает, он пока не умеет"}}]}]}, "e2": {"kind": "choose", "name": "Упр. 2 (выбери вариант)", "gen": {"会": "会 - «умею», навык, которому научился", "能": "能 - «могу», если позволяют обстоятельства: время, здоровье, место", "可以": "可以 - «можно», разрешение"}, "items": [{"t": "我[0]说英语，但是我不会说中文。", "blanks": [{"ans": ["会"], "why": "Говорить на языке - навык, поэтому 会. Во второй части тоже 不会", "ok": {}, "wrong": {"可以": "可以 - «можно, разрешено». А тут речь об умении"}}]}, {"t": "你今天[0]跟我一起去体育场吗？", "blanks": [{"ans": ["能"], "why": "Спрашиваем, получится ли сегодня, - 能", "ok": {}, "wrong": {"会": "会 - про навык. Ходить на стадион не учатся, тут вопрос о времени и возможности"}}]}, {"t": "这里不[0]游泳。", "blanks": [{"ans": ["可以"], "why": "Это запрет: здесь нельзя плавать - 不可以", "ok": {}, "wrong": {"会": "不会 - «не умею». А тут правило места - нельзя"}}]}, {"t": "他[0]打乒乓球，他学了三年。", "blanks": [{"ans": ["会"], "why": "Учился три года - значит, это навык. Навык - 会", "ok": {}, "wrong": {"能": "能 - «получится сейчас». Но 学了三年 подсказывает, что речь о выученном умении"}}]}, {"t": "我今天很忙，不[0]去看比赛。", "blanks": [{"ans": ["能"], "why": "Занят - это обстоятельства, поэтому 不能: «не могу пойти»", "ok": {}, "wrong": {"会": "不会 - «не умею». Смотреть матч уметь не нужно, мешает занятость"}}]}, {"t": "你[0]在这里打篮球吗？", "blanks": [{"ans": ["可以"], "why": "Спрашиваем разрешение - 可以: «тебе можно здесь играть?»", "ok": {}, "wrong": {"会": "会 - «умеешь». Но в задании подсказка: спрашиваем о разрешении"}}]}, {"t": "我妹妹五岁了，她[0]游泳。", "blanks": [{"ans": ["会"], "why": "Ей пять лет, и она уже умеет плавать - это навык, 会", "ok": {}, "wrong": {"可以": "可以 - «ей разрешают». А в предложении речь о том, что она уже умеет"}}]}, {"t": "明天下午你[0]去运动吗？", "blanks": [{"ans": ["能"], "why": "Спрашиваем, получится ли завтра днем, - 能", "ok": {}, "wrong": {"会": "会 - про навык. А тут вопрос, будет ли возможность (время) завтра"}}]}]}, "e3": {"kind": "tr", "name": "Упр. 3 (перевод)", "items": [{"samples": ["<ruby>我<rt>wǒ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。"], "samplesT": ["我会游泳。"], "rules": [{"re": "能游泳|可以游泳", "msg": "«Умею» - это навык, а навык - 会. 能 и 可以 тут не подходят", "need": false}, {"re": "会", "msg": "Нужен 会: «умею» - навык", "need": true}, {"re": "游泳", "msg": "«Плавать» - 游泳", "need": true}], "ru": "Я умею плавать", "accept": ["我会游泳"]}, {"samples": ["<ruby>他<rt>tā</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby>。"], "samplesT": ["他不会跳舞。"], "rules": [{"re": "没会", "msg": "Отрицание у 会 - только 不: 不会", "need": false}, {"re": "不能|不可以", "msg": "«Не умеет» - 不会. 不能 - «не может сейчас», 不可以 - «нельзя»", "need": false}, {"re": "不会", "msg": "«Не умеет» - 不会", "need": true}, {"re": "跳舞", "msg": "«Танцевать» - 跳舞", "need": true}], "ru": "Он не умеет танцевать", "accept": ["他不会跳舞"]}, {"samples": ["<ruby>你<rt>nǐ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>踢<rt>tī</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby><ruby>吗<rt>ma</rt></ruby>？", "<ruby>你<rt>nǐ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>踢<rt>tī</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby>？"], "samplesT": ["你会踢足球吗？", "你会不会踢足球？"], "rules": [{"re": "打足球|玩足球", "msg": "В футбол играют ногами: 踢足球, а не 打", "need": false}, {"re": "会不会.*吗", "msg": "В 会不会 вопрос уже есть, 吗 в конце не нужен", "need": false}, {"re": "能|可以", "msg": "«Умеешь» - про навык, нужен 会", "need": false}, {"re": "会", "msg": "«Умеешь» - 会", "need": true}, {"re": "踢足球", "msg": "«Играть в футбол» - 踢足球", "need": true}], "ru": "Ты умеешь играть в футбол?", "accept": ["你会不会踢足球", "你会踢足球吗"]}, {"samples": ["<ruby>你<rt>nǐ</rt></ruby><ruby>明<rt>míng</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>跟<rt>gēn</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby><ruby>比<rt>bǐ</rt></ruby><ruby>赛<rt>sài</rt></ruby><ruby>吗<rt>ma</rt></ruby>？", "<ruby>你<rt>nǐ</rt></ruby><ruby>明<rt>míng</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>跟<rt>gēn</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby><ruby>比<rt>bǐ</rt></ruby><ruby>赛<rt>sài</rt></ruby><ruby>吗<rt>ma</rt></ruby>？"], "samplesT": ["你明天能跟我一起去看足球比赛吗？", "你明天可以跟我一起去看足球比赛吗？"], "rules": [{"re": "会", "msg": "Здесь «можешь» - получится ли пойти, а не навык. Нужен 能 или 可以", "need": false}, {"re": "踢足球比赛|踢足球赛", "msg": "Матч мы смотрим: 看足球比赛. 踢 тут лишний", "need": false}, {"re": "(能不能|可不可以).*吗", "msg": "В 能不能 вопрос уже есть, 吗 в конце не нужен", "need": false}, {"re": "(跟我|和我).*(能|可以)(?!吗)", "msg": "能 / 可以 ставим перед 跟我: 你明天能跟我一起去…", "need": false}, {"re": "能|可以", "msg": "«Можешь» - 能 (или 可以)", "need": true}, {"re": "明天", "msg": "Не забудь «завтра» - 明天", "need": true}, {"re": "看", "msg": "«Смотреть матч» - 看足球比赛", "need": true}], "ru": "Ты можешь завтра пойти со мной смотреть футбольный матч?", "accept": ["你明天可不可以和我一起去看足球比赛", "你明天可不可以和我一起去看足球赛", "你明天可不可以和我去看足球比赛", "你明天可不可以和我去看足球赛", "你明天可不可以跟我一起去看足球比赛", "你明天可不可以跟我一起去看足球赛", "你明天可不可以跟我去看足球比赛", "你明天可不可以跟我去看足球赛", "你明天可以和我一起去看一场足球比赛吗", "你明天可以和我一起去看足球比赛吗", "你明天可以和我一起去看足球赛吗", "你明天可以和我去看一场足球比赛吗", "你明天可以和我去看足球比赛吗", "你明天可以和我去看足球赛吗", "你明天可以跟我一起去看一场足球比赛吗", "你明天可以跟我一起去看足球比赛吗", "你明天可以跟我一起去看足球赛吗", "你明天可以跟我去看一场足球比赛吗", "你明天可以跟我去看足球比赛吗", "你明天可以跟我去看足球赛吗", "你明天和我一起去看足球比赛可以吗", "你明天和我一起去看足球比赛好吗", "你明天和我一起去看足球比赛能吗", "你明天和我一起去看足球比赛行吗", "你明天和我一起去看足球赛可以吗", "你明天和我一起去看足球赛好吗", "你明天和我一起去看足球赛能吗", "你明天和我一起去看足球赛行吗", "你明天和我去看足球比赛可以吗", "你明天和我去看足球比赛好吗", "你明天和我去看足球比赛能吗", "你明天和我去看足球比赛行吗", "你明天和我去看足球赛可以吗", "你明天和我去看足球赛好吗", "你明天和我去看足球赛能吗", "你明天和我去看足球赛行吗", "你明天能不能和我一起去看足球比赛", "你明天能不能和我一起去看足球赛", "你明天能不能和我去看足球比赛", "你明天能不能和我去看足球赛", "你明天能不能跟我一起去看足球比赛", "你明天能不能跟我一起去看足球赛", "你明天能不能跟我去看足球比赛", "你明天能不能跟我去看足球赛", "你明天能和我一起去看一场足球比赛吗", "你明天能和我一起去看足球比赛吗", "你明天能和我一起去看足球赛吗", "你明天能和我去看一场足球比赛吗", "你明天能和我去看足球比赛吗", "你明天能和我去看足球赛吗", "你明天能跟我一起去看一场足球比赛吗", "你明天能跟我一起去看足球比赛吗", "你明天能跟我一起去看足球赛吗", "你明天能跟我去看一场足球比赛吗", "你明天能跟我去看足球比赛吗", "你明天能跟我去看足球赛吗", "你明天跟我一起去看足球比赛可以吗", "你明天跟我一起去看足球比赛好吗", "你明天跟我一起去看足球比赛能吗", "你明天跟我一起去看足球比赛行吗", "你明天跟我一起去看足球赛可以吗", "你明天跟我一起去看足球赛好吗", "你明天跟我一起去看足球赛能吗", "你明天跟我一起去看足球赛行吗", "你明天跟我去看足球比赛可以吗", "你明天跟我去看足球比赛好吗", "你明天跟我去看足球比赛能吗", "你明天跟我去看足球比赛行吗", "你明天跟我去看足球赛可以吗", "你明天跟我去看足球赛好吗", "你明天跟我去看足球赛能吗", "你明天跟我去看足球赛行吗", "明天你可不可以和我一起去看足球比赛", "明天你可不可以和我一起去看足球赛", "明天你可不可以和我去看足球比赛", "明天你可不可以和我去看足球赛", "明天你可不可以跟我一起去看足球比赛", "明天你可不可以跟我一起去看足球赛", "明天你可不可以跟我去看足球比赛", "明天你可不可以跟我去看足球赛", "明天你可以和我一起去看一场足球比赛吗", "明天你可以和我一起去看足球比赛吗", "明天你可以和我一起去看足球赛吗", "明天你可以和我去看一场足球比赛吗", "明天你可以和我去看足球比赛吗", "明天你可以和我去看足球赛吗", "明天你可以跟我一起去看一场足球比赛吗", "明天你可以跟我一起去看足球比赛吗", "明天你可以跟我一起去看足球赛吗", "明天你可以跟我去看一场足球比赛吗", "明天你可以跟我去看足球比赛吗", "明天你可以跟我去看足球赛吗", "明天你和我一起去看足球比赛可以吗", "明天你和我一起去看足球比赛好吗", "明天你和我一起去看足球比赛能吗", "明天你和我一起去看足球比赛行吗", "明天你和我一起去看足球赛可以吗", "明天你和我一起去看足球赛好吗", "明天你和我一起去看足球赛能吗", "明天你和我一起去看足球赛行吗", "明天你和我去看足球比赛可以吗", "明天你和我去看足球比赛好吗", "明天你和我去看足球比赛能吗", "明天你和我去看足球比赛行吗", "明天你和我去看足球赛可以吗", "明天你和我去看足球赛好吗", "明天你和我去看足球赛能吗", "明天你和我去看足球赛行吗", "明天你能不能和我一起去看足球比赛", "明天你能不能和我一起去看足球赛", "明天你能不能和我去看足球比赛", "明天你能不能和我去看足球赛", "明天你能不能跟我一起去看足球比赛", "明天你能不能跟我一起去看足球赛", "明天你能不能跟我去看足球比赛", "明天你能不能跟我去看足球赛", "明天你能和我一起去看一场足球比赛吗", "明天你能和我一起去看足球比赛吗", "明天你能和我一起去看足球赛吗", "明天你能和我去看一场足球比赛吗", "明天你能和我去看足球比赛吗", "明天你能和我去看足球赛吗", "明天你能跟我一起去看一场足球比赛吗", "明天你能跟我一起去看足球比赛吗", "明天你能跟我一起去看足球赛吗", "明天你能跟我去看一场足球比赛吗", "明天你能跟我去看足球比赛吗", "明天你能跟我去看足球赛吗", "明天你跟我一起去看足球比赛可以吗", "明天你跟我一起去看足球比赛好吗", "明天你跟我一起去看足球比赛能吗", "明天你跟我一起去看足球比赛行吗", "明天你跟我一起去看足球赛可以吗", "明天你跟我一起去看足球赛好吗", "明天你跟我一起去看足球赛能吗", "明天你跟我一起去看足球赛行吗", "明天你跟我去看足球比赛可以吗", "明天你跟我去看足球比赛好吗", "明天你跟我去看足球比赛能吗", "明天你跟我去看足球比赛行吗", "明天你跟我去看足球赛可以吗", "明天你跟我去看足球赛好吗", "明天你跟我去看足球赛能吗", "明天你跟我去看足球赛行吗"]}, {"samples": ["<ruby>今<rt>jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>运<rt>yùn</rt></ruby><ruby>动<rt>dòng</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>没<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>间<rt>jiān</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>今<rt>jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>做<rt>zuò</rt></ruby><ruby>运<rt>yùn</rt></ruby><ruby>动<rt>dòng</rt></ruby>，<ruby>因<rt>yīn</rt></ruby><ruby>为<rt>wèi</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>没<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>间<rt>jiān</rt></ruby>。"], "samplesT": ["今天我不能运动，我没有时间。", "我今天不能做运动，因为我没有时间。"], "rules": [{"re": "不会", "msg": "不会 - «не умею». Нехватка времени - обстоятельства, нужен 不能", "need": false}, {"re": "不可以", "msg": "不可以 - «нельзя, запрещено». Тут не запрет, а нет времени - 不能", "need": false}, {"re": "不有", "msg": "«Нет времени» - 没有时间. С 有 отрицание только 没", "need": false}, {"re": "不能", "msg": "«Не могу» из-за обстоятельств - 不能", "need": true}, {"re": "今天", "msg": "Не забудь «сегодня» - 今天", "need": true}, {"re": "没有?时间", "msg": "«Нет времени» - 没有时间", "need": true}], "ru": "Сегодня я не могу заниматься спортом, у меня нет времени", "accept": ["今天我不能做运动因为我没时间", "今天我不能做运动因为我没有时间", "今天我不能做运动因为没时间", "今天我不能做运动因为没有时间", "今天我不能做运动我没时间", "今天我不能做运动我没有时间", "今天我不能做运动没时间", "今天我不能做运动没有时间", "今天我不能去运动因为我没时间", "今天我不能去运动因为我没有时间", "今天我不能去运动因为没时间", "今天我不能去运动因为没有时间", "今天我不能去运动我没时间", "今天我不能去运动我没有时间", "今天我不能去运动没时间", "今天我不能去运动没有时间", "今天我不能运动因为我没时间", "今天我不能运动因为我没有时间", "今天我不能运动因为没时间", "今天我不能运动因为没有时间", "今天我不能运动我没时间", "今天我不能运动我没有时间", "今天我不能运动没时间", "今天我不能运动没有时间", "今天我不能锻炼因为我没时间", "今天我不能锻炼因为我没有时间", "今天我不能锻炼因为没时间", "今天我不能锻炼因为没有时间", "今天我不能锻炼我没时间", "今天我不能锻炼我没有时间", "今天我不能锻炼没时间", "今天我不能锻炼没有时间", "今天我不能锻炼身体因为我没时间", "今天我不能锻炼身体因为我没有时间", "今天我不能锻炼身体因为没时间", "今天我不能锻炼身体因为没有时间", "今天我不能锻炼身体我没时间", "今天我不能锻炼身体我没有时间", "今天我不能锻炼身体没时间", "今天我不能锻炼身体没有时间", "我今天不能做运动因为我没时间", "我今天不能做运动因为我没有时间", "我今天不能做运动因为没时间", "我今天不能做运动因为没有时间", "我今天不能做运动我没时间", "我今天不能做运动我没有时间", "我今天不能做运动没时间", "我今天不能做运动没有时间", "我今天不能去运动因为我没时间", "我今天不能去运动因为我没有时间", "我今天不能去运动因为没时间", "我今天不能去运动因为没有时间", "我今天不能去运动我没时间", "我今天不能去运动我没有时间", "我今天不能去运动没时间", "我今天不能去运动没有时间", "我今天不能运动因为我没时间", "我今天不能运动因为我没有时间", "我今天不能运动因为没时间", "我今天不能运动因为没有时间", "我今天不能运动我没时间", "我今天不能运动我没有时间", "我今天不能运动没时间", "我今天不能运动没有时间", "我今天不能锻炼因为我没时间", "我今天不能锻炼因为我没有时间", "我今天不能锻炼因为没时间", "我今天不能锻炼因为没有时间", "我今天不能锻炼我没时间", "我今天不能锻炼我没有时间", "我今天不能锻炼没时间", "我今天不能锻炼没有时间", "我今天不能锻炼身体因为我没时间", "我今天不能锻炼身体因为我没有时间", "我今天不能锻炼身体因为没时间", "我今天不能锻炼身体因为没有时间", "我今天不能锻炼身体我没时间", "我今天不能锻炼身体我没有时间", "我今天不能锻炼身体没时间", "我今天不能锻炼身体没有时间"]}, {"samples": ["<ruby>他<rt>tā</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>他<rt>tā</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>乒<rt>pīng</rt></ruby><ruby>乓<rt>pāng</rt></ruby><ruby>球<rt>qiú</rt></ruby>。"], "samplesT": ["他会游泳，但是他不会打乒乓球。"], "rules": [{"re": "踢乒乓球|玩乒乓球", "msg": "Настольный теннис - 打乒乓球", "need": false}, {"re": "能游泳|可以游泳", "msg": "«Умеет плавать» - навык, 会游泳", "need": false}, {"re": "不能打|不可以打", "msg": "«Не умеет» - 不会", "need": false}, {"re": "会游泳", "msg": "«Умеет плавать» - 会游泳", "need": true}, {"re": "不会打乒乓球", "msg": "«Не умеет играть в настольный теннис» - 不会打乒乓球", "need": true}], "ru": "Он умеет плавать, но не умеет играть в настольный теннис", "accept": ["他会游泳但不会打乒乓球", "他会游泳但他不会打乒乓球", "他会游泳但是不会打乒乓球", "他会游泳但是他不会打乒乓球", "他会游泳可是不会打乒乓球", "他会游泳可是他不会打乒乓球"]}]}, "e4": {"kind": "qa", "name": "Упр. 4 (ответы на вопросы)", "items": [{"samples": ["<ruby>我<rt>wǒ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。"], "samplesT": ["我会游泳。", "我不会游泳。"], "rules": [{"re": "会", "msg": "Вопрос с 会 - и в ответе 会: 我会游泳 или 我不会游泳", "need": true}], "q": "你会游泳吗？"}, {"samples": ["<ruby>我<rt>wǒ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>篮<rt>lán</rt></ruby><ruby>球<rt>qiú</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>踢<rt>tī</rt></ruby><ruby>足<rt>zú</rt></ruby><ruby>球<rt>qiú</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>会<rt>huì</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby>。"], "samplesT": ["我会打篮球。", "我会踢足球。", "我都会。", "我都不会。"], "rules": [{"re": "会", "msg": "Вопрос с 会 - ответь тоже с 会: 我会打篮球 или 我会踢足球", "need": true}, {"re": "打足球|踢篮球", "msg": "Баскетбол - 打篮球, футбол - 踢足球", "need": false}], "q": "你会打篮球还是踢足球？"}, {"samples": ["<ruby>我<rt>wǒ</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>欢<rt>huan</rt></ruby><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>欢<rt>huan</rt></ruby><ruby>跳<rt>tiào</rt></ruby><ruby>舞<rt>wǔ</rt></ruby>，<ruby>也<rt>yě</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>跳<rt>tiào</rt></ruby>。"], "samplesT": ["我喜欢跳舞，但是我不会跳舞。", "我不喜欢跳舞，也不会跳。"], "rules": [{"re": "喜欢", "msg": "Тут два вопроса - ответь на оба. Про 喜欢 пока ничего нет", "need": true}, {"re": "会", "msg": "Тут два вопроса - ответь на оба. Про 会 (умеешь ли) пока ничего нет", "need": true}], "q": "你喜欢跳舞吗？你会跳舞吗？"}, {"samples": ["<ruby>我<rt>wǒ</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>每<rt>měi</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>做<rt>zuò</rt></ruby><ruby>运<rt>yùn</rt></ruby><ruby>动<rt>dòng</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>每<rt>měi</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>做<rt>zuò</rt></ruby><ruby>运<rt>yùn</rt></ruby><ruby>动<rt>dòng</rt></ruby>，<ruby>因<rt>yīn</rt></ruby><ruby>为<rt>wèi</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>忙<rt>máng</rt></ruby>。"], "samplesT": ["我能每天做运动。", "我不能每天做运动，因为我很忙。"], "rules": [{"re": "能", "msg": "Вопрос с 能 - отвечаем тоже 能 или 不能", "need": true}], "q": "你能每天做运动吗？"}, {"samples": ["<ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>周<rt>zhōu</rt></ruby><ruby>末<rt>mò</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>跟<rt>gēn</rt></ruby><ruby>朋<rt>péng</rt></ruby><ruby>友<rt>you</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>体<rt>tǐ</rt></ruby><ruby>育<rt>yù</rt></ruby><ruby>场<rt>chǎng</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>周<rt>zhōu</rt></ruby><ruby>末<rt>mò</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>去<rt>qù</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>忙<rt>máng</rt></ruby>。"], "samplesT": ["可以，我周末可以跟朋友一起去体育场。", "我周末不能去，我很忙。"], "rules": [{"re": "可以|能", "msg": "Ответь с 可以 или 不能: 我周末可以… / 我周末不能…", "need": true}], "q": "你周末可以跟朋友一起去体育场吗？"}, {"samples": ["<ruby>我<rt>wǒ</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>学<rt>xué</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>网<rt>wǎng</rt></ruby><ruby>球<rt>qiú</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>学<rt>xué</rt></ruby><ruby>游<rt>yóu</rt></ruby><ruby>泳<rt>yǒng</rt></ruby>。"], "samplesT": ["我想学打网球。", "我想学游泳。"], "rules": [{"re": "想", "msg": "Ответь с 想: 我想学…", "need": true}], "q": "你想学什么运动？"}, {"samples": ["<ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>网<rt>wǎng</rt></ruby><ruby>球<rt>qiú</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>学<rt>xué</rt></ruby>。", "<ruby>我<rt>wǒ</rt></ruby><ruby>会<rt>huì</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>网<rt>wǎng</rt></ruby><ruby>球<rt>qiú</rt></ruby>。"], "samplesT": ["我不会打网球，但是我想学。", "我会打网球。"], "rules": [{"re": "会", "msg": "Тут два вопроса. Про 会 (умеешь ли) ответа пока нет", "need": true}, {"re": "想", "msg": "Тут два вопроса. Ответь и на второй: 我想学 или 我不想学", "need": true}], "q": "你会打网球吗？你想学吗？"}]}};
+const KEY = 'hw-hui-neng-keyi-v1';
+let st = {a:{}, ch:{}, py:false};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.a) st = Object.assign(st, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HAN = /[一-鿿]/;
+const norm = s => String(s || '').replace(/[\s\p{P}\p{S}]/gu, '');
+const total = ex => EX[ex].kind === 'choose' ? EX[ex].items.reduce((n, it) => n + it.blanks.length, 0) : EX[ex].items.length;
+
+/* ---------- choose (упр. 1, 2) ---------- */
+function gradeChoose(ex, ii) {
+  const item = EX[ex].items[ii];
+  return item.blanks.map((b, bi) => {
+    const v = st.a[ex + '-' + ii + '-' + bi] || '';
+    const s = !v ? 'empty' : b.ans.includes(v) ? 'right' : (v in b.ok) ? 'ok' : 'wrong';
+    return {v, s, b};
+  });
+}
+function context(item, bi, inner) {
+  return item.t.split(/(\[\d\])/).map(p => {
+    const m = p.match(/^\[(\d)\]$/);
+    if (!m) return esc(p);
+    return +m[1] === bi ? inner : '＿＿';
+  }).join('');
+}
+function renderChoose(ex, ii) {
+  const box = $('#' + ex + ' .it[data-i="' + ii + '"]');
+  const item = EX[ex].items[ii];
+  const gen = EX[ex].gen;
+  const notes = [];
+  gradeChoose(ex, ii).forEach((r, bi) => {
+    const sel = $('#' + ex + '-' + ii + '-' + bi);
+    sel.classList.remove('s-right', 's-ok', 's-wrong', 's-empty');
+    sel.classList.add('s-' + r.s);
+    const right = r.b.ans.join(' / ');
+    if (r.s === 'wrong') {
+      const why = r.b.wrong[r.v] || (gen[r.v] + '. Здесь это не подходит');
+      notes.push('<div class="nt w"><span class="cx">' + context(item, bi, '<del>' + esc(r.v) + '</del><ins>' + esc(right) + '</ins>') + '</span><span class="tg">Не то.</span>' + esc(why) + '. <b>Правильно: ' + esc(right) + '.</b> ' + esc(r.b.why) + '</div>');
+    } else if (r.s === 'ok') {
+      notes.push('<div class="nt o"><span class="cx">' + context(item, bi, '<ins>' + esc(r.v) + '</ins>') + '</span><span class="tg">Так тоже можно.</span>' + esc(r.b.ok[r.v]) + '</div>');
+    } else if (r.s === 'right' && r.b.ans.length > 1) {
+      notes.push('<div class="nt r"><span class="tg">Верно.</span>Здесь подходят оба: ' + esc(r.b.ans.join(' и ')) + '. ' + esc(r.b.why) + '</div>');
+    } else if (r.s === 'empty') {
+      notes.push('<div class="nt e"><span class="tg">Пропуск пустой</span>- выбери вариант</div>');
+    }
+  });
+  $('.fb', box).innerHTML = notes.join('');
+}
+
+/* ---------- text (упр. 3, 4) ---------- */
+function gradeText(ex, ii) {
+  const item = EX[ex].items[ii];
+  const raw = st.a[ex + '-' + ii] || '';
+  const v = norm(raw);
+  if (!v) return {raw, s: 'empty', msgs: []};
+  if (!HAN.test(v)) return {raw, s: 'wrong', msgs: ['Напиши иероглифами, не пиньинем']};
+  const msgs = [];
+  if (EX[ex].kind === 'tr') {
+    if (item.accept.includes(v)) return {raw, s: 'right', msgs};
+    item.rules.forEach(r => { if (!r.need && new RegExp(r.re).test(v)) msgs.push(r.msg); });
+    if (!msgs.length) item.rules.forEach(r => { if (r.need && !new RegExp(r.re).test(v)) msgs.push(r.msg); });
+    return {raw, s: msgs.length ? 'wrong' : 'close', msgs};
+  }
+  if (/吗$/.test(v)) msgs.push('Это ответ, а не вопрос - 吗 в конце не нужен');
+  if (/^你/.test(v)) msgs.push('Отвечай о себе: начни с 我');
+  if (v.length < 4) msgs.push('Ответь полным предложением, а не одним словом');
+  item.rules.forEach(r => { const hit = new RegExp(r.re).test(v); if (r.need ? !hit : hit) msgs.push(r.msg); });
+  return {raw, s: msgs.length ? 'close' : 'right', msgs};
+}
+function samplesHtml(item, label) {
+  return '<span class="smp"><b>' + label + '</b>' + item.samples.join('<br>') + '</span>';
+}
+function renderText(ex, ii) {
+  const box = $('#' + ex + ' .it[data-i="' + ii + '"]');
+  const item = EX[ex].items[ii];
+  const r = gradeText(ex, ii);
+  const f = $('#' + ex + '-' + ii);
+  f.classList.remove('s-right', 's-close', 's-wrong', 's-empty');
+  f.classList.add('s-' + r.s);
+  const tr = EX[ex].kind === 'tr';
+  const ex2 = item.samples.length > 1 ? (tr ? 'Варианты:' : 'Например:') : (tr ? 'Образец:' : 'Например:');
+  let n = '';
+  if (r.s === 'empty') n = '<div class="nt e"><span class="tg">Пусто</span>- ' + (tr ? 'напиши перевод' : 'напиши ответ') + '</div>';
+  else if (r.s === 'right') n = tr
+    ? '<div class="nt r"><span class="tg">Верно.</span>' + (item.samples.length > 1 ? samplesHtml(item, 'Можно и так:') : '') + '</div>'
+    : '<div class="nt r"><span class="tg">Хорошо.</span>Все на месте, ответ попадет в итог' + samplesHtml(item, 'Для сравнения:') + '</div>';
+  else if (r.s === 'wrong') n = '<div class="nt w"><span class="tg">Проверь.</span>' + r.msgs.map(esc).join('. ') + samplesHtml(item, ex2) + '</div>';
+  else n = tr
+    ? '<div class="nt o"><span class="tg">Не совпало с образцом.</span>Сравни: если смысл тот же, это может быть верно - преподаватель посмотрит' + samplesHtml(item, ex2) + '</div>'
+    : '<div class="nt o"><span class="tg">Подсказка.</span>' + r.msgs.map(esc).join('. ') + samplesHtml(item, ex2) + '</div>';
+  $('.fb', box).innerHTML = n;
+}
+
+/* ---------- common ---------- */
+function score(ex) {
+  let ok = 0;
+  EX[ex].items.forEach((it, ii) => {
+    if (EX[ex].kind === 'choose') gradeChoose(ex, ii).forEach(r => { if (r.s === 'right' || r.s === 'ok') ok++; });
+    else if (EX[ex].kind === 'tr') { if (gradeText(ex, ii).s === 'right') ok++; }
+    else if (gradeText(ex, ii).s !== 'empty') ok++;
+  });
+  return ok;
+}
+function scoreLabel(ex) {
+  const n = score(ex), t = total(ex), k = EX[ex].kind;
+  if (k === 'choose') return n === t ? 'Все верно: ' + n + ' из ' + t : 'Верно ' + n + ' из ' + t;
+  if (k === 'tr') return 'Совпало с образцом ' + n + ' из ' + t;
+  return 'Ответов: ' + n + ' из ' + t;
+}
+const idleLabel = ex => total(ex) + ({choose: ' пропусков', tr: ' предложений', qa: ' вопросов'})[EX[ex].kind];
+
+function renderEx(ex) {
+  const sec = $('#' + ex);
+  const sc = $('.sc', sec);
+  if (st.ch[ex]) {
+    EX[ex].items.forEach((it, ii) => EX[ex].kind === 'choose' ? renderChoose(ex, ii) : renderText(ex, ii));
+    sc.textContent = scoreLabel(ex);
+    sc.classList.add('done');
+  } else {
+    $$('.bl, .ti', sec).forEach(s => s.classList.remove('s-right', 's-ok', 's-wrong', 's-empty', 's-close'));
+    $$('.fb', sec).forEach(f => f.innerHTML = '');
+    sc.textContent = idleLabel(ex);
+    sc.classList.remove('done');
+  }
+}
+function renderSum() {
+  let n = 0, t = 0, any = false;
+  const rows = Object.keys(EX).map(ex => {
+    if (!st.ch[ex]) return '<div class="srow"><span>' + esc(EX[ex].name) + '</span><b style="color:var(--mute)">не проверено</b></div>';
+    if (EX[ex].kind === 'choose') { any = true; n += score(ex); t += total(ex); }
+    return '<div class="srow"><span>' + esc(EX[ex].name) + '</span><b>' + esc(scoreLabel(ex).replace('Все верно: ', '').replace('Верно ', '')) + '</b></div>';
+  });
+  $('#srows').innerHTML = rows.join('');
+  $('#tot').textContent = any ? 'Упр. 1-2: ' + n + ' из ' + t : '';
+}
+function resultText() {
+  const out = ['Домашнее задание: 会 · 能 · 可以', ''];
+  Object.keys(EX).forEach(ex => {
+    const E = EX[ex];
+    if (E.kind === 'choose') {
+      if (!st.ch[ex]) { out.push(E.name + ' - не проверено', ''); return; }
+      out.push(E.name + ' - ' + score(ex) + ' из ' + total(ex));
+      E.items.forEach((item, ii) => gradeChoose(ex, ii).forEach((r, bi) => {
+        if (r.s === 'wrong' || r.s === 'empty') {
+          const ctx = context(item, bi, '[__]').replace(/＿＿/g, '__').replace(/&[a-z#0-9]+;/g, '');
+          out.push('  (' + (ii + 1) + ') ' + ctx + ' - ' + (r.v ? 'выбрано ' + r.v : 'пусто') + ', нужно ' + r.b.ans.join(' / '));
+        }
+      }));
+      out.push('');
+    } else {
+      out.push(E.name + (st.ch[ex] ? ' - ' + scoreLabel(ex).toLowerCase() : ''));
+      E.items.forEach((item, ii) => {
+        const r = gradeText(ex, ii);
+        const mark = !st.ch[ex] || r.s === 'empty' ? '' : E.kind === 'tr' ? (r.s === 'right' ? ' ✓' : r.s === 'close' ? ' (не совпало с образцом)' : ' ✗') : (r.s === 'close' ? ' (?)' : '');
+        out.push('  (' + (ii + 1) + ') ' + (E.kind === 'tr' ? item.ru : item.q) + ' → ' + (r.raw.trim() || '—') + mark);
+      });
+      out.push('');
+    }
+  });
+  return out.join('\n').trim();
+}
+function setPy(on) {
+  st.py = on;
+  document.body.classList.toggle('py', on);
+  $('#pyb').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $$('select.bl option').forEach(o => { if (o.value) o.textContent = on ? o.value + ' ' + o.dataset.py : o.value; });
+}
+
+$$('select.bl').forEach(sel => {
+  const v = st.a[sel.id];
+  if (v != null) sel.value = v;
+  sel.addEventListener('change', () => {
+    st.a[sel.id] = sel.value; save();
+    const ex = sel.closest('.ex').dataset.ex;
+    if (st.ch[ex]) { renderEx(ex); renderSum(); }
+  });
+});
+$$('.ti').forEach(f => {
+  const v = st.a[f.id];
+  if (v != null) f.value = v;
+  f.addEventListener('input', () => { st.a[f.id] = f.value; save(); });
+  f.addEventListener('change', () => {
+    const ex = f.closest('.ex').dataset.ex;
+    if (st.ch[ex]) { renderEx(ex); renderSum(); }
+  });
+  if (f.tagName === 'INPUT') f.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('.chk', f.closest('.ex')).click(); } });
+});
+$$('.ex').forEach(sec => {
+  const ex = sec.dataset.ex;
+  $('.chk', sec).addEventListener('click', () => {
+    st.ch[ex] = true; save(); renderEx(ex); renderSum();
+    const first = $('.s-wrong, .s-empty', sec);
+    if (first) first.focus({preventScroll: false});
+  });
+  const rst = $('.rst', sec);
+  let timer = null;
+  rst.addEventListener('click', () => {
+    if (!rst.classList.contains('arm')) {
+      rst.classList.add('arm'); rst.textContent = 'Точно сбросить?';
+      timer = setTimeout(() => { rst.classList.remove('arm'); rst.textContent = 'Сбросить'; }, 4000);
+      return;
+    }
+    clearTimeout(timer); rst.classList.remove('arm'); rst.textContent = 'Сбросить';
+    $$('.bl, .ti', sec).forEach(s => { s.value = ''; delete st.a[s.id]; });
+    delete st.ch[ex]; save(); renderEx(ex); renderSum();
+  });
+});
+$('#pyb').addEventListener('click', () => { setPy(!st.py); save(); });
+$('#copy').addEventListener('click', async () => {
+  const txt = resultText();
+  const ta = $('#copyt');
+  try {
+    await navigator.clipboard.writeText(txt);
+    $('#cmsg').textContent = 'Скопировано - вставь в сообщение преподавателю';
+    ta.hidden = true;
+  } catch (e) {
+    ta.value = txt; ta.hidden = false; ta.focus(); ta.select();
+    $('#cmsg').textContent = 'Скопируй текст ниже вручную';
+  }
+});
+setPy(!!st.py);
+Object.keys(EX).forEach(renderEx);
+renderSum();
+
+}
+</script>
+</body>
+</html>
