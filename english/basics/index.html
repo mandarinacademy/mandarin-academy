@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>English Test: Basics</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1f;--mut:#6b6b73;--line:#e3e1da;--acc:#2f5bea;--ok:#1f9d55;--bad:#d64545}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:24px;margin:10px 0 12px}
+h2{font-size:18px;margin:4px 0 10px}
+ol,ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px}
+.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;background:var(--acc);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt b{min-width:18px;color:var(--mut)}
+.opt.sel{border-color:var(--acc);background:#eef2ff}
+.opt.ok{border-color:var(--ok);background:#e9f7ef}
+.opt.bad{border-color:var(--bad);background:#fdecec}
+.opt.small{padding:7px 12px;width:auto;display:inline-flex;margin:4px 6px 4px 0;font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.q{font-size:19px;font-weight:600;margin:6px 0 12px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#efeee9;color:var(--mut);margin:0 6px 4px 0}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.code{font-family:ui-monospace,Menlo,monospace;word-break:break-all;background:#efeee9;padding:10px;border-radius:8px;margin:10px 0}
+.good{color:var(--ok);font-weight:600}.err{color:var(--bad);font-weight:600}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// o[0] - правильный вариант, порядок на экране перемешивается одинаково для ученика и преподавателя
+const Q=[
+{t:'to be',l:'A0',q:'I ___ a student.',o:['am','is','are','be'],r:'I am, he/she/it is, we/you/they are'},
+{t:'to be',l:'A0',q:'She ___ from Russia.',o:['is','am','are','be'],r:'he/she/it + is'},
+{t:'to be',l:'A0',q:'___ they at home now?',o:['Are','Is','Am','Do'],r:'Вопрос с to be: Are they ...?'},
+{t:'Pronouns',l:'A0',q:'This is my brother. ___ name is Tom.',o:['His','He','Him','Her'],r:'his - его (чей?)'},
+{t:'Articles a / an',l:'A0',q:'It is ___ apple.',o:['an','a','any','two'],r:'an перед гласным звуком'},
+{t:'Plurals',l:'A0',q:'Two ___ are on the table.',o:['books','book','bookes','a book'],r:'Множественное число: + s'},
+{t:'have / has',l:'A0',q:'He ___ two sisters.',o:['has','have','is','are'],r:'he/she/it + has'},
+{t:'this / these',l:'A0',q:'___ are my friends, Anna and Kate.',o:['These','This','That','It'],r:'these + множественное число'},
+{t:'Vocabulary',l:'A0',q:'Monday, Tuesday, ___, Thursday.',o:['Wednesday','Friday','Sunday','Saturday'],r:'Дни недели'},
+{t:'Present Simple',l:'A1',q:'She ___ in a bank.',o:['works','work','working','is work'],r:'he/she/it + V-s'},
+{t:'Present Simple',l:'A1',q:'I ___ coffee. I prefer tea.',o:["don't like","doesn't like","not like","am not like"],r:"Отрицание: I/you/we/they + don't + V"},
+{t:'Present Simple',l:'A1',q:'___ your brother speak English?',o:['Does','Do','Is','Are'],r:'Вопрос: Does + he/she/it + V'},
+{t:'Present Simple',l:'A1',q:'He ___ football on Sundays.',o:["doesn't play","don't play","isn't play","not plays"],r:"he/she/it + doesn't + V (без -s)"},
+{t:'Questions',l:'A1',q:'___ do you live? - In Moscow.',o:['Where','What','Who','When'],r:'Where - где'},
+{t:'Questions',l:'A1',q:'What time ___ ?',o:['do you get up','you get up','you do get up','get up you'],r:'Вопросительное слово + do + подлежащее + глагол'},
+{t:'can',l:'A1',q:'She can ___ very well.',o:['swim','swims','to swim','swimming'],r:'can + глагол без to и без -s'},
+{t:'Prepositions of time',l:'A1',q:"The lesson starts ___ 9 o'clock ___ Monday.",o:['at / on','in / on','at / in','on / at'],r:'at + время, on + день недели'},
+{t:'Present Continuous',l:'A1',q:'Be quiet, please. The baby ___.',o:['is sleeping','sleeps','sleep','sleeping'],r:'Сейчас: am/is/are + V-ing'},
+{t:'some / any',l:'A1',q:"We don't have ___ milk.",o:['any','some','a','many'],r:'В отрицании - any'},
+{t:'Pronouns',l:'A1',q:'I know Anna. I see ___ every day.',o:['her','she','hers','him'],r:'her - ее (кого?)'},
+{t:'Vocabulary',l:'A1',q:"My mother's brother is my ___.",o:['uncle','aunt','cousin','nephew'],r:'uncle - дядя'},
+{t:'Past Simple',l:'A2',q:'We ___ at the cinema yesterday.',o:['were','was','are','did'],r:'we/you/they + were'},
+{t:'Past Simple',l:'A2',q:'I ___ to the shop yesterday.',o:['went','go','goed','was go'],r:'go - went (неправильный глагол)'},
+{t:'Past Simple',l:'A2',q:'___ you see the film last night?',o:['Did','Do','Were','Have'],r:'Вопрос в прошедшем: Did + V'},
+{t:'Past Simple',l:'A2',q:'She ___ me yesterday.',o:["didn't call","didn't called","doesn't called","wasn't call"],r:"didn't + V (без -ed)"},
+{t:'Comparatives',l:'A2',q:'My sister is ___ than me.',o:['taller','more tall','tallest','the taller'],r:'Короткие прилагательные: -er + than'},
+{t:'Future: going to',l:'A2',q:'Look at the clouds! It ___ rain.',o:['is going to','will to','going','is go to'],r:'be going to - видим, что сейчас произойдет'},
+{t:'much / many',l:'A2',q:'How ___ people are there in your group?',o:['many','much','lot','few of'],r:'many + исчисляемые'},
+{t:'Modals',l:'A2',q:'You ___ see a doctor. You look ill.',o:['should','should to','must to','can to'],r:'should + глагол без to'},
+{t:'Present Perfect',l:'A2',q:'I have never ___ to London.',o:['been','be','was','went'],r:'have + V3: be - was/were - been'}
+];
+const ORAL=[
+{q:"What's your name? How old are you? Where are you from?",t:'to be (устно)',w:'отвечает полным предложением: I am ..., I am from ...'},
+{q:'Tell me about your family. Do you have brothers or sisters?',t:'have / has, his / her (устно)',w:'I have ..., my mother is ..., her name is ...'},
+{q:'What do you usually do in the morning?',t:'Present Simple (устно)',w:'I get up, I have breakfast; наречия usually, always, sometimes'},
+{q:'What does your best friend do? Where does she live?',t:'Present Simple, 3 лицо (устно)',w:'окончание -s: she works, she lives'},
+{q:'Ask me three questions about my life.',t:'Вопросы (устно)',w:'do/does, порядок слов, вопросительные слова'},
+{q:'What are you doing now? What am I doing? (покажи действие)',t:'Present Continuous (устно)',w:'am/is/are + V-ing, не путает с Present Simple'},
+{q:'What did you do yesterday?',t:'Past Simple (устно)',w:'went, had, saw; не сползает в настоящее время'},
+{q:'What are you going to do this weekend?',t:'Future: going to / will (устно)',w:'I am going to ..., нет ошибки "I will to"'},
+{q:"What can you do well? What can't you do?",t:'can (устно)',w:'can + глагол без to'},
+{q:'Describe your room or your city.',t:'there is / there are, предлоги места (устно)',w:'there is a ..., in / on / next to, прилагательные'}
+];
+const CRIT=['Беглость и связность','Словарный запас','Грамматика: разнообразие и точность','Произношение','Понимание на слух (вопросы с первого раза)'];
+const PLAN=`
+<div class="card"><h2>Как проводить</h2><ol>
+<li><b>Перед тестом.</b> Попроси не угадывать: не знает - жмет «Не знаю». Угаданные ответы ломают картину.</li>
+<li><b>Тест, 10 минут.</b> 30 вопросов: 9 на A0, 12 на A1, 9 на A2. Она включает демонстрацию экрана, ты отмечаешь во вкладке «Ключ» или ждешь код в конце.</li>
+<li><b>Текст о себе, 5 минут.</b> После вопросов она пишет 5-6 предложений. Текст придет вместе с результатами по кнопке «Скопировать результаты».</li>
+<li><b>Устно, 10 минут.</b> Вопросы из вкладки «Устно» идут от простых к прошедшему и будущему. Останавливайся там, где она перестает справляться.</li></ol></div>
+<div class="card"><h2>Как читать результат</h2><ul>
+<li>Смотри не на общий балл, а на блоки A0, A1, A2 по отдельности</li>
+<li>Блок закрыт, если в нем 80% и больше. Первый незакрытый блок - точка старта</li>
+<li>Много «Не знаю» - это полезно: видно, чего точно нет</li>
+<li>В тексте о себе смотри: to be, -s в 3 лице, порядок слов, прошедшее время, артикли</li></ul></div>
+<div class="card"><h2>Ориентир по часам</h2><div class="mut">Cambridge, накопительно с нуля, уроки вместе с домашкой: A1 - 90-100 часов, A2 - 180-200, B1 - 350-400, B2 - 500-600, C1 - 700-800. Это средние цифры. Контрольный замер через 30-40 занятий покажет реальный темп.</div></div>`;
+
+const N=Q.length,L='ABCD';
+function ord(i){let s=((i+1)*2654435761)>>>0;const a=[0,1,2,3];for(let k=3;k>0;k--){s=(Math.imul(s,1664525)+1013904223)>>>0;const j=(s>>>16)%(k+1);[a[k],a[j]]=[a[j],a[k]]}return a}
+const ORD=Q.map((_,i)=>ord(i)),COR=ORD.map(o=>o.indexOf(0));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const app=document.getElementById('app');
+const teacher=location.hash==='#teacher';
+window.onhashchange=()=>location.reload();
+
+function stats(a){const lv={},tp={},wrong=[];let c=0,ans=0;
+ Q.forEach((q,i)=>{lv[q.l]=lv[q.l]||[0,0];tp[q.t]=tp[q.t]||[0,0,[]];lv[q.l][1]++;tp[q.t][1]++;
+  if(a[i]==null)return;ans++;
+  if(a[i]===COR[i]){c++;lv[q.l][0]++;tp[q.t][0]++}else{wrong.push(i);tp[q.t][2].push(i+1)}});
+ return{c,ans,lv,tp,wrong}}
+function level(c){return c<=10?'A0-A1 (самое начало)':c<=18?'A1':c<=25?'A1-A2':'A2 (база есть)'}
+function copy(t,btn){const done=()=>{if(btn){btn.textContent='Скопировано'}};
+ const fb=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}catch(e){}};
+ try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
+
+/* ---------- ученик ---------- */
+let S=LS.get('epa1_s');if(!S||!S.a||S.a.length!==N)S={scr:'start',i:0,a:Array(N).fill(null)};
+(function(){const m=(location.hash+'&'+location.search).match(/[#?&]r=([0-4x]+)/);if(!m||m[1].length>N)return;
+ const la=m[1].split('').map(ch=>ch==='x'?null:+ch),cnt=a=>a.filter(x=>x!=null).length;
+ if(cnt(S.a)>=cnt(la)&&S.scr!=='start')return;
+ const a=Array(N).fill(null);la.forEach((x,i)=>a[i]=x);
+ const f=a.indexOf(null);S={scr:f<0?'done':'q',i:f<0?N-1:f,a,r:cnt(la)};LS.set('epa1_s',S)})();
+const ssave=()=>LS.set('epa1_s',S);
+function start(){S.scr='q';ssave();rS()}
+function pick(k){S.a[S.i]=k;ssave();rS()}
+function go(d){if(d>0&&S.i===N-1){S.scr='w'}else{S.i=Math.max(0,S.i+d)}ssave();rS();window.scrollTo(0,0)}
+function showRes(){S.scr='res';ssave();rS();window.scrollTo(0,0)}
+let rst=0;function resetS(){if(!rst){rst=1;document.getElementById('rs').textContent='Нажми еще раз, чтобы стереть ответы';return}S={scr:'start',i:0,a:Array(N).fill(null)};rst=0;ssave();rS()}
+function codeOf(a){return a.map(x=>x==null?'x':x).join('')}
+function resText(a){const st=stats(a),ls=['English Test: Basics','Результат: '+st.c+' из '+N+', ориентир '+level(st.c),'По уровням: '+Object.keys(st.lv).sort().map(k=>k+' '+st.lv[k][0]+'/'+st.lv[k][1]).join(', '),'Ответов «Не знаю»: '+a.filter(x=>x===4).length,'','По темам:'];
+ Object.keys(st.tp).forEach(k=>ls.push('- '+k+': '+st.tp[k][0]+'/'+st.tp[k][1]));
+ ls.push('','Ошибки:');
+ st.wrong.forEach(i=>{const q=Q[i];ls.push((i+1)+'. '+q.q,'   ответ: '+(a[i]===4?'не знаю':q.o[ORD[i][a[i]]])+' | правильно: '+q.o[0]+' | тема: '+q.t)});
+ if(!st.wrong.length)ls.push('- нет');
+ if(a===S.a&&S.r)ls.push('','Ответы на первые '+S.r+' вопросов восстановлены по ссылке');
+ if(a===S.a&&S.w&&S.w.trim())ls.push('','Текст о себе:',S.w.trim());
+ ls.push('','Код: '+codeOf(a));return ls.join('\n')}
+function resHTML(a,forT){const st=stats(a);
+ let h=`<div class="card"><h2>Результат: ${st.c} из ${N}</h2><div class="mut">Ориентир по грамматике и лексике: ${level(st.c)}. Говорение и восприятие на слух тест не проверяет.</div>
+ <div style="margin-top:10px">${Object.keys(st.lv).sort().map(k=>`<div class="line"><span>Вопросы уровня ${k}</span><b>${st.lv[k][0]} / ${st.lv[k][1]}</b></div>`).join('')}<div class="line"><span>Ответов «Не знаю»</span><b>${a.filter(x=>x===4).length}</b></div></div></div>
+ <div class="card"><h2>По темам</h2>${Object.keys(st.tp).map(k=>`<div class="line"><span>${esc(k)}</span><b class="${st.tp[k][0]===st.tp[k][1]?'good':'err'}">${st.tp[k][0]} / ${st.tp[k][1]}</b></div>`).join('')}</div>`;
+ if(!forT){h+=`<h2 style="margin-top:20px">Ошибки</h2>`+(st.wrong.length?st.wrong.map(i=>{const q=Q[i],a1=a[i];
+  return `<div class="card"><div class="mut">Вопрос ${i+1}</div><div class="q" style="font-size:16px">${esc(q.q)}</div>
+  <div class="err">Твой ответ: ${a1===4?'не знаю':esc(q.o[ORD[i][a1]])}</div><div class="good">Правильно: ${esc(q.o[0])}</div><div class="mut" style="margin-top:6px">${esc(q.r)}</div></div>`}).join(''):'<div class="card">Ошибок нет</div>')}
+ return h}
+function rS(){let h='';
+ if(S.scr==='start'){h=`<h1>English Test: Basics</h1><div class="card"><p>${N} вопросов и короткий текст о себе, примерно 15 минут. В каждом вопросе один правильный ответ.</p><p><b>Важно:</b> если не знаешь ответ - не угадывай, нажми «Не знаю». Тест нужен не для оценки, а чтобы понять, с какой темы начать занятия. Угаданные ответы только запутают план.</p><p>Ответы посмотрим в конце, вместе.</p><button class="btn" onclick="start()">Начать</button></div>`}
+ else if(S.scr==='q'){const i=S.i,q=Q[i],sel=S.a[i];
+  h=`<div class="mut">Вопрос ${i+1} из ${N}</div><div class="bar"><i style="width:${i/N*100}%"></i></div>
+  <div class="card"><div class="q">${esc(q.q)}</div>
+  ${ORD[i].map((x,k)=>`<button class="opt ${sel===k?'sel':''}" onclick="pick(${k})"><b>${L[k]}</b><span>${esc(q.o[x])}</span></button>`).join('')}
+  <button class="opt ${sel===4?'sel':''}" onclick="pick(4)"><b>?</b><span>Не знаю</span></button></div>
+  <div class="row"><button class="btn sec" onclick="go(-1)" ${i===0?'disabled':''}>Назад</button><button class="btn" onclick="go(1)" ${sel==null?'disabled':''}>Дальше</button></div>`}
+ else if(S.scr==='w'){h=`<h1>Пара слов о себе</h1><div class="card"><p>Напиши 5-6 предложений на английском, без переводчика: кто ты и где учишься, что обычно делаешь в свободное время, что ты делал(а) вчера и какие планы на выходные.</p><p class="mut">Ошибки - это нормально, пиши как получается.</p><textarea rows="8" placeholder="My name is ..." oninput="S.w=this.value;ssave()">${esc(S.w||'')}</textarea></div>
+  <div class="row"><button class="btn sec" onclick="S.scr='q';ssave();rS()">Назад</button><button class="btn" onclick="S.scr='done';ssave();rS();window.scrollTo(0,0)">Завершить</button></div>`}
+ else if(S.scr==='done'){const c=codeOf(S.a);
+  h=`<h1>Готово</h1><div class="card"><p>Тест завершен. Скажи преподавателю, что закончила, и отправь ему этот код:</p><div class="code">${c}</div>
+  <button class="btn sec" onclick="copy('${c}',this)">Скопировать код</button></div>
+  <div class="card"><p>Разбор смотрим вместе с преподавателем.</p><button class="btn" onclick="showRes()">Показать разбор</button> <button class="btn sec" onclick="S.scr='q';ssave();rS()">Вернуться к вопросам</button></div>`}
+ else{h=`<h1>Разбор</h1><div class="card"><p>Отправь результаты преподавателю, чтобы они у него остались:</p><textarea id="resT" rows="5" readonly>${esc(resText(S.a))}</textarea><p><button class="btn" onclick="copy(document.getElementById('resT').value,this)">Скопировать результаты</button></p></div>`+resHTML(S.a,false)+`<p><button class="btn sec" id="rs" onclick="resetS()">Пройти заново</button></p>`}
+ app.innerHTML=`<div class="wrap">${h}</div>`}
+
+/* ---------- преподаватель ---------- */
+let T=LS.get('epa1_t');if(!T||!T.a||T.a.length!==N)T={tab:'plan',a:Array(N).fill(null),oral:{},crit:{},notes:''};
+const tsave=()=>LS.set('epa1_t',T);
+function tab(x){T.tab=x;tsave();rT();window.scrollTo(0,0)}
+function tmark(i,k){T.a[i]=T.a[i]===k?null:k;tsave();rT()}
+function oflag(k){T.oral[k]=!T.oral[k];tsave();rT()}
+function crit(c,v){T.crit[c]=T.crit[c]===v?null:v;tsave();rT()}
+function loadCode(){const v=(document.getElementById('codeIn').value||'').trim();
+ let code=null;if(/^[0-4x]+$/.test(v)&&v.length<=N)code=v;else{const m=v.match(new RegExp('(^|[^0-9x])([0-4x]{'+N+'})$'));if(m)code=m[2]}
+ if(!code){document.getElementById('codeMsg').textContent='Код не найден: вставь код или весь текст результатов';return}
+ T.a=Array(N).fill(null);code.split('').forEach((ch,i)=>{T.a[i]=ch==='x'?null:+ch});tsave();rT()}
+let trst=0;function resetT(){if(!trst){trst=1;document.getElementById('trs').textContent='Нажми еще раз, чтобы стереть все отметки';return}T={tab:'sum',a:Array(N).fill(null),oral:{},crit:{},notes:''};trst=0;tsave();rT()}
+function sumText(){const st=stats(T.a),lines=[];
+ lines.push('Тест: '+st.c+' из '+N+' (отмечено '+st.ans+'), ориентир '+level(st.c));
+ lines.push('По уровням: '+Object.keys(st.lv).sort().map(k=>k+' '+st.lv[k][0]+'/'+st.lv[k][1]).join(', '));
+ const tw=Object.keys(st.tp).filter(k=>st.tp[k][2].length);
+ lines.push('','Темы к проработке (тест):');tw.forEach(k=>lines.push('- '+k+' (вопросы '+st.tp[k][2].join(', ')+')'));if(!tw.length)lines.push('- нет');
+ const ow=[...new Set(ORAL.filter((_,k)=>T.oral[k]).map(o=>o.t))];
+ lines.push('','Темы по устной части:');ow.forEach(k=>lines.push('- '+k));if(!ow.length)lines.push('- нет');
+ lines.push('','Речь:');CRIT.forEach((c,k)=>lines.push('- '+c+': '+(T.crit[k]==null?'-':['слабо','средне','хорошо'][T.crit[k]])));
+ if(T.notes)lines.push('','Заметки:',T.notes);
+ return lines.join('\n')}
+function rT(){const st=stats(T.a);let h='';
+ if(T.tab==='plan')h=PLAN;
+ else if(T.tab==='oral'){h=ORAL.map((o,k)=>`<div class="card"><div><span class="tag">${k+1}</span><span class="tag">${esc(o.t)}</span></div><div class="q" style="font-size:17px">${esc(o.q)}</div><div class="mut">Смотрим: ${esc(o.w)}</div>
+  <button class="opt small ${T.oral[k]?'bad':''}" onclick="oflag(${k})">${T.oral[k]?'Есть ошибки - в план':'Отметить ошибки'}</button></div>`).join('')
+  +`<div class="card"><h2>Оценка речи</h2>${CRIT.map((c,k)=>`<div style="margin:10px 0"><div>${esc(c)}</div>${['слабо','средне','хорошо'].map((n,v)=>`<button class="opt small ${T.crit[k]===v?'sel':''}" onclick="crit(${k},${v})">${n}</button>`).join('')}</div>`).join('')}</div>`}
+ else if(T.tab==='key'){h=`<div class="card"><div class="mut">Отмечай вариант, который она выбрала. Зеленый - правильный. Или вставь ее код после теста.</div>
+  <div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="codeIn" placeholder="код или весь текст результатов"><button class="btn" onclick="loadCode()">Ок</button></div><div class="err" id="codeMsg"></div>
+  <div style="margin-top:8px">Отмечено ${st.ans} из ${N}, верно <b>${st.c}</b>, ошибок <b class="err">${st.wrong.length}</b></div></div>`
+  +Q.map((q,i)=>{const a=T.a[i];return `<div class="card"><div><span class="tag">${i+1}</span><span class="tag">${q.l}</span><span class="tag">${esc(q.t)}</span>${a==null?'':a===COR[i]?'<span class="good">верно</span>':'<span class="err">ошибка</span>'}</div>
+  <div class="q" style="font-size:16px">${esc(q.q)}</div>
+  ${ORD[i].map((x,k)=>`<button class="opt ${k===COR[i]?'ok':''} ${a===k&&k!==COR[i]?'bad':''}" onclick="tmark(${i},${k})"><b>${L[k]}</b><span>${esc(q.o[x])}${a===k?' &larr; ее ответ':''}</span></button>`).join('')}
+  <button class="opt small ${a===4?'bad':''}" onclick="tmark(${i},4)">? Не знаю</button><div class="mut">${esc(q.r)}</div></div>`}).join('')}
+ else{h=resHTML(T.a,true)+`<div class="card"><h2>Итог для плана занятий</h2><textarea id="sumT" rows="14" readonly>${esc(sumText())}</textarea><p><button class="btn" onclick="copy(document.getElementById('sumT').value,this)">Скопировать итог</button></p></div>
+  <div class="card"><h2>Заметки</h2><textarea rows="5" placeholder="что заметил на уроке" oninput="T.notes=this.value;tsave()" onblur="rT()">${esc(T.notes)}</textarea></div>
+  <p><button class="btn sec" id="trs" onclick="resetT()">Сбросить все отметки</button></p>`}
+ app.innerHTML=`<div class="wrap"><div class="tabs">${[['plan','План'],['oral','Устно'],['key','Ключ'],['sum','Итог']].map(t=>`<button class="${T.tab===t[0]?'on':''}" onclick="tab('${t[0]}')">${t[1]}</button>`).join('')}</div>${h}</div>`}
+
+teacher?rT():rS();
+</script>
+</body>
+</html>
