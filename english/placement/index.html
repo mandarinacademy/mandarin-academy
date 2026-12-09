@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>English Placement Test</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1f;--mut:#6b6b73;--line:#e3e1da;--acc:#2f5bea;--ok:#1f9d55;--bad:#d64545}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:24px;margin:10px 0 12px}
+h2{font-size:18px;margin:4px 0 10px}
+ol,ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.mut{color:var(--mut);font-size:14px}
+.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;background:var(--acc);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt b{min-width:18px;color:var(--mut)}
+.opt.sel{border-color:var(--acc);background:#eef2ff}
+.opt.ok{border-color:var(--ok);background:#e9f7ef}
+.opt.bad{border-color:var(--bad);background:#fdecec}
+.opt.small{padding:7px 12px;width:auto;display:inline-flex;margin:4px 6px 4px 0;font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.q{font-size:19px;font-weight:600;margin:6px 0 12px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#efeee9;color:var(--mut);margin:0 6px 4px 0}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.code{font-family:ui-monospace,Menlo,monospace;word-break:break-all;background:#efeee9;padding:10px;border-radius:8px;margin:10px 0}
+.good{color:var(--ok);font-weight:600}.err{color:var(--bad);font-weight:600}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// o[0] - правильный вариант, порядок на экране перемешивается одинаково для ученика и преподавателя
+const Q=[
+{t:'Present Simple / Continuous',l:'A2',q:'Look! It ___ outside. Take an umbrella.',o:['is raining','rains','rain','has rained'],r:'Действие прямо сейчас (Look!) - Present Continuous'},
+{t:'Present Simple / Continuous',l:'B1',q:"I ___ what you mean, but I don't agree.",o:['understand','am understanding','understanding','have been understanding'],r:'Глаголы состояния (understand, know, believe) не ставим в Continuous'},
+{t:'Past Simple',l:'A2',q:'She ___ to London three years ago.',o:['moved','has moved','was moving','had moved'],r:'ago - всегда Past Simple'},
+{t:'Past Continuous',l:'B1',q:'I ___ dinner when the phone rang.',o:['was cooking','cooked','have cooked','am cooking'],r:'Длительное действие, прерванное коротким: Past Continuous + Past Simple'},
+{t:'Present Perfect / Past Simple',l:'B1',q:'We ___ the contract last Friday.',o:['signed','have signed','had signed','sign'],r:'Конкретное время в прошлом (last Friday) - Past Simple, не Present Perfect'},
+{t:'Present Perfect / Past Simple',l:'B1',q:'She ___ at this company since 2022.',o:['has worked','works','is working','worked'],r:'since / for и действие длится до сих пор - Present Perfect'},
+{t:'Present Perfect Continuous',l:'B2',q:'Your eyes are red. ___ ?',o:['Have you been crying','Did you cry','Do you cry','Had you cried'],r:'Недавний процесс с видимым результатом - Present Perfect Continuous'},
+{t:'Past Perfect',l:'B1',q:'By the time we got to the cinema, the film ___.',o:['had already started','has already started','already starts','would already start'],r:'Действие раньше другого прошедшего - Past Perfect'},
+{t:'used to',l:'B1',q:'When I was a child, I ___ afraid of the dark.',o:['used to be','would be','was used to be','use to be'],r:'Прошлые состояния - used to (would только для повторяющихся действий)'},
+{t:'Future forms',l:'A2',q:"I've already decided: I ___ apply for a master's programme next year.",o:['am going to','will to','going to','would'],r:'Решение принято заранее - be going to'},
+{t:'Future forms',l:'B1',q:"I'll call you as soon as I ___ the results.",o:['get','will get','would get','am going to get'],r:'После when / as soon as / if будущее не ставим - Present Simple'},
+{t:'Future forms',l:'B2',q:"By the end of 2027, I ___ my bachelor's degree.",o:['will have finished','will finish','am finishing','have finished'],r:'К моменту в будущем действие завершится - Future Perfect'},
+{t:'Conditionals',l:'B1',q:"If it ___ tomorrow, we'll stay at home.",o:['rains','will rain','would rain','rained'],r:'First Conditional: if + Present Simple, will'},
+{t:'Conditionals',l:'B1',q:'If I ___ more free time, I would learn French.',o:['had','have','would have','will have'],r:'Second Conditional: if + Past Simple, would'},
+{t:'Conditionals',l:'B2',q:'If she had studied harder, she ___ the exam.',o:['would have passed','would pass','will pass','had passed'],r:'Third Conditional: if + Past Perfect, would have + V3'},
+{t:'Conditionals',l:'C1',q:'If I had taken that job in 2020, I ___ in New York now.',o:['would be living','will be living','would have lived','had lived'],r:'Mixed Conditional: условие в прошлом, результат сейчас (would + V)'},
+{t:'wish',l:'B2',q:'I wish I ___ speak English more fluently.',o:['could','can','will','would be'],r:'wish о настоящем - Past Simple / could'},
+{t:'Passive',l:'B1',q:'The report ___ by the finance team every month.',o:['is prepared','prepares','is preparing','has prepared'],r:'Passive: be + V3'},
+{t:'Passive',l:'B2',q:'The new office ___ at the moment, so we work from home.',o:['is being built','is building','has built','builds'],r:'Passive в Continuous: is being + V3'},
+{t:'Modals',l:'B1',q:'You ___ wear a suit - the dress code is casual.',o:["don't have to","mustn't","shouldn't to","don't must"],r:"don't have to = не обязательно; mustn't = запрещено"},
+{t:'Modals',l:'B2',q:"He isn't answering. He ___ have left his phone at home.",o:['must','can','ought','shall'],r:'Уверенное предположение о прошлом - must have + V3'},
+{t:'Modals',l:'B2',q:"You ___ me earlier! Now it's too late to change anything.",o:['should have told','should tell','must tell','had to tell'],r:'Упрек о прошлом - should have + V3'},
+{t:'Reported speech',l:'B1',q:'He asked me where ___.',o:['I worked','did I work','do I work','I am work'],r:'Косвенный вопрос: прямой порядок слов, без do/did, время сдвигается'},
+{t:'Reported speech',l:'B2',q:'The manager told us ___ late for the meeting.',o:['not to be',"don't be",'to not being','that not be'],r:'Косвенная просьба: told + smb + (not) to + V'},
+{t:'Articles',l:'B1',q:'She works as ___ accountant in ___ international company.',o:['an / an','a / an','the / a','- / the'],r:'Профессия и первое упоминание - a/an; перед гласным звуком - an'},
+{t:'Articles',l:'B2',q:'___ unemployment is a serious problem in ___ modern world.',o:['- / the','The / -','An / the','- / a'],r:'Абстрактное понятие в общем смысле - без артикля; the modern world'},
+{t:'Prepositions',l:'B1',q:"I'm really interested ___ international business.",o:['in','on','at','for'],r:'interested in'},
+{t:'Prepositions',l:'B1',q:"The company's success depends ___ the quality of its staff.",o:['on','from','of','at'],r:'depend on (калька с русского - depend from)'},
+{t:'Gerund / Infinitive',l:'B1',q:"I'm looking forward to ___ from you.",o:['hearing','hear','heard','be hearing'],r:'look forward to + V-ing (to здесь предлог)'},
+{t:'Gerund / Infinitive',l:'B2',q:'He suggested ___ the meeting until Monday.',o:['postponing','to postpone','postpone','to postponing'],r:'suggest + V-ing (не to V)'},
+{t:'Relative clauses',l:'B1',q:"That's the professor ___ lectures I enjoyed most.",o:['whose','who','which','whom'],r:'whose - чей (чьи лекции)'},
+{t:'Quantifiers',l:'A2',q:"There isn't ___ information about this scholarship online.",o:['much','many','a few','several'],r:'information неисчисляемое - much'},
+{t:'Comparatives',l:'B1',q:'The more you practise, ___ you become.',o:['the more confident','more confident','the most confident','most confident'],r:'The + сравнительная степень, the + сравнительная степень'},
+{t:'Linking words',l:'B2',q:'___ the high tuition fees, the number of applicants keeps growing.',o:['Despite','Although','However','Even'],r:'despite + существительное; although + целое предложение'},
+{t:'Word formation',l:'B1',q:'The government should invest more in the ___ of rural areas.',o:['development','develop','developed','developer'],r:'После the ... of нужно существительное: development'},
+{t:'Inversion',l:'C1',q:'Not only ___ the deadline, but he also forgot to inform the client.',o:['did he miss','he missed','he did miss','missed he'],r:'Инверсия после Not only в начале: вспомогательный глагол перед подлежащим'},
+{t:'Business vocabulary',l:'B1',q:"We have to ___ the deadline, otherwise we'll lose the client.",o:['meet','reach','catch','do'],r:'meet a deadline - уложиться в срок'},
+{t:'Business vocabulary',l:'B2',q:'The company decided to ___ 200 employees because of falling sales.',o:['lay off','put off','take off','set off'],r:'lay off - сокращать сотрудников'},
+{t:'Business vocabulary',l:'B2',q:'Our ___ for the third quarter was $2 million, but after costs the profit was much lower.',o:['revenue','salary','receipt','fee'],r:'revenue - выручка до вычета расходов; profit - прибыль'},
+{t:'Academic vocabulary',l:'B2',q:'The graph shows a ___ increase in sales: from 10 to 80 thousand in just one year.',o:['dramatic','slight','gradual','steady'],r:'dramatic / sharp - резкий рост (лексика для графиков, IELTS Writing Task 1)'}
+];
+const ORAL=[
+{q:'Tell me about yourself. What do you study? What does your typical day look like?',t:'Present Simple (устно)',w:'-s в 3 лице, do/does в вопросах и отрицаниях, наречия частоты'},
+{q:'What are you working on at university this semester? What are you reading or watching these days?',t:'Present Continuous (устно)',w:'am/is/are + -ing, не путает с Present Simple'},
+{q:'What did you do last weekend? How did you choose your university?',t:'Past Simple (устно)',w:'неправильные глаголы, не сползает в настоящее время, произношение -ed'},
+{q:'Tell me about a time when something unexpected happened. What were you doing at that moment?',t:'Past Continuous и рассказ о прошлом (устно)',w:'was/were + -ing, связность: then, after that, suddenly'},
+{q:'Have you ever been abroad? How long have you been studying English?',t:'Present Perfect (устно)',w:'have/has + V3, for/since, ошибка типа "I have been there in 2022"'},
+{q:'What are you going to do after graduation? Where do you think you will be in five years?',t:'Future forms (устно)',w:'will / going to, ошибки "I will to" и will после when/if'},
+{q:'If you get a grant, which country will you choose?',t:'Conditionals (устно)',w:'First Conditional'},
+{q:'If you could study at any university in the world, which one would you choose and why?',t:'Conditionals (устно)',w:'Second Conditional: отвечает ли через would + V'},
+{q:"If you hadn't chosen your current major, what would you have studied?",t:'Conditionals (устно)',w:'Third Conditional - потолок по грамматике; понимает ли вопрос с первого раза'},
+{q:'Compare studying in Russia and studying abroad. What is different?',t:'Сравнения и связки (устно)',w:'сравнительные степени, whereas / while / on the other hand'},
+{q:'Do you think studying abroad is worth the money? Why or why not?',t:'Аргументация (IELTS Part 3)',w:'развернутый ответ: мнение - причина - пример; связки; словарный запас'},
+{q:'What kind of company would you like to work for? What makes a good manager?',t:'Бизнес-лексика (устно)',w:'базовые слова: salary, career, skills, team, responsibility, deadline'},
+{q:'Mini cue card: 1 минута на подготовку, потом говорит 1-2 минуты. Describe a goal you want to achieve. What is it? Why is it important? How are you going to achieve it?',t:'Монолог (IELTS Part 2)',w:'сколько говорит без остановки, структура, паузы, переход на русский'}
+];
+const CRIT=['Беглость и связность','Словарный запас','Грамматика: разнообразие и точность','Произношение','Понимание на слух (вопросы с первого раза)'];
+const PLAN=`
+<div class="card"><h2>Тайминг на 60 минут</h2><ol>
+<li><b>0-5 мин. Цель и вводные.</b> Какие программы и дедлайны, что говорит ментор, какой экзамен и балл нужен, сколько часов в неделю готова заниматься. Начни по-русски, потом переходи на английский.</li>
+<li><b>5-15 мин. Устная часть 1.</b> Вопросы 1-6 из вкладки «Устно» - идем по временам.</li>
+<li><b>15-30 мин. Тест.</b> Она открывает сайт и включает демонстрацию экрана, ты отмечаешь ее ответы во вкладке «Ключ». В конце она нажимает «Показать разбор».</li>
+<li><b>30-40 мин. Устная часть 2.</b> Условные, мнение, мини-монолог. Сразу разбери 2-3 ошибки из теста - так она увидит, как проходят занятия.</li>
+<li><b>40-50 мин. Экзамены.</b> IELTS и TOEFL, что значит 7.0, GMAT/GRE, этапы подготовки.</li>
+<li><b>50-60 мин. Итог.</b> Уровень, список тем, формат занятий и домашки, расписание.</li></ol></div>
+<div class="card"><h2>IELTS Academic</h2><ul>
+<li>Listening, Reading, Writing, Speaking, всего около 2 ч 45 мин</li>
+<li>Шкала 0-9 с шагом 0.5. 7.0 - это примерно уровень C1</li>
+<li>Speaking - живой разговор с экзаменатором 11-14 минут, три части</li>
+<li>Writing - описание графика (от 150 слов) и эссе (от 250 слов)</li>
+<li>Для университета нужен Academic. General Training - для иммиграции и работы</li></ul></div>
+<div class="card"><h2>TOEFL iBT (новый формат с 21 января 2026)</h2><ul>
+<li>Полностью на компьютере, закладывать около двух часов</li>
+<li>Новая шкала 1-6 с шагом 0.5, общий балл - среднее четырех секций. До января 2028 в отчете дублируется старый балл 0-120</li>
+<li>Reading и Listening адаптивные: сложность подстраивается под ответы</li>
+<li>Speaking без живого человека, около 8 минут: Listen and Repeat (повторить фразу) и Take an Interview (ответы на вопросы без времени на подготовку)</li>
+<li>Writing около 23 минут: Build a Sentence, Write an Email, Write for an Academic Discussion</li>
+<li>IELTS 7.0 - это примерно TOEFL 5.0 (по старой шкале 95+). Точную цифру смотреть на сайте программы</li></ul></div>
+<div class="card"><h2>Что выбрать</h2><ul>
+<li>США и Франция принимают оба экзамена почти везде. В США привычнее TOEFL. Решает список программ: пусть с ментором выпишут требования по каждой</li>
+<li>Слабое место - speaking. В IELTS это долгий разговор с человеком, в TOEFL - короткие ответы в микрофон без подготовки. Дать попробовать оба формата на 2-3 занятии и выбрать</li>
+<li>Результат действует 2 года. Дедлайны в США на осень обычно в декабре-январе, поэтому сдавать лучше осенью 2027 с запасом на пересдачу</li>
+<li>GMAT и GRE - отдельные экзамены (математика и verbal на английском), это не тест языка. Нужны не везде - уточнить с ментором. Если нужны, это отдельная подготовка поверх английского</li>
+<li>Заранее проверить, где сдавать: в России с 2022 года с этим сложно, обычно ездят в соседние страны</li></ul></div>
+<div class="card"><h2>Этапы подготовки</h2><ol>
+<li><b>Сейчас - лето 2027.</b> База до уверенного B2: времена и грамматика, словарь, говорение на каждом уроке, бизнес-лексика</li>
+<li><b>Лето - осень 2027.</b> Формат экзамена, стратегии, пробники, Writing с проверкой</li>
+<li><b>Осень 2027.</b> Экзамен с запасом на пересдачу</li></ol>
+<div class="mut">Честный ориентир: от B1 до 7.0 - два уровня, это примерно 300-400 часов работы вместе с домашкой. При 2-3 занятиях в неделю и регулярной домашке в ее срок укладывается.</div></div>
+<div class="card"><h2>На что смотреть в речи</h2><ul>
+<li>Отвечает одним предложением или развернуто</li>
+<li>Держит ли время: рассказывает о прошлом и сползает в настоящее</li>
+<li>-s в 3 лице, артикли, предлоги-кальки (depend from, in the university)</li>
+<li>Только простые предложения или есть because, although, which</li>
+<li>Одни и те же слова: good, bad, interesting</li>
+<li>Паузы, слова-паразиты, переход на русский</li>
+<li>Произношение: th, w/v, ударения, окончание -ed</li>
+<li>Понимает ли вопрос в нормальном темпе с первого раза</li></ul></div>`;
+
+const N=Q.length,L='ABCD';
+function ord(i){let s=((i+1)*2654435761)>>>0;const a=[0,1,2,3];for(let k=3;k>0;k--){s=(Math.imul(s,1664525)+1013904223)>>>0;const j=(s>>>16)%(k+1);[a[k],a[j]]=[a[j],a[k]]}return a}
+const ORD=Q.map((_,i)=>ord(i)),COR=ORD.map(o=>o.indexOf(0));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const app=document.getElementById('app');
+const teacher=location.hash==='#teacher';
+window.onhashchange=()=>location.reload();
+
+function stats(a){const lv={},tp={},wrong=[];let c=0,ans=0;
+ Q.forEach((q,i)=>{lv[q.l]=lv[q.l]||[0,0];tp[q.t]=tp[q.t]||[0,0,[]];lv[q.l][1]++;tp[q.t][1]++;
+  if(a[i]==null)return;ans++;
+  if(a[i]===COR[i]){c++;lv[q.l][0]++;tp[q.t][0]++}else{wrong.push(i);tp[q.t][2].push(i+1)}});
+ return{c,ans,lv,tp,wrong}}
+function level(c){return c<=15?'A2':c<=26?'B1':c<=34?'B2':'C1 (начало)'}
+function copy(t,btn){const done=()=>{if(btn){btn.textContent='Скопировано'}};
+ try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(e){}}
+
+/* ---------- ученик ---------- */
+let S=LS.get('ept1_s');if(!S||!S.a||S.a.length!==N)S={scr:'start',i:0,a:Array(N).fill(null)};
+const ssave=()=>LS.set('ept1_s',S);
+function start(){S.scr='q';ssave();rS()}
+function pick(k){S.a[S.i]=k;ssave();rS()}
+function go(d){if(d>0&&S.i===N-1){S.scr='done'}else{S.i=Math.max(0,S.i+d)}ssave();rS();window.scrollTo(0,0)}
+function showRes(){S.scr='res';ssave();rS();window.scrollTo(0,0)}
+let rst=0;function resetS(){if(!rst){rst=1;document.getElementById('rs').textContent='Нажми еще раз, чтобы стереть ответы';return}S={scr:'start',i:0,a:Array(N).fill(null)};rst=0;ssave();rS()}
+function codeOf(a){return a.map(x=>x==null?'x':x).join('')}
+function resHTML(a,forT){const st=stats(a);
+ let h=`<div class="card"><h2>Результат: ${st.c} из ${N}</h2><div class="mut">Ориентир по грамматике и лексике: ${level(st.c)}. Говорение и восприятие на слух тест не проверяет.</div>
+ <div style="margin-top:10px">${Object.keys(st.lv).sort().map(k=>`<div class="line"><span>Вопросы уровня ${k}</span><b>${st.lv[k][0]} / ${st.lv[k][1]}</b></div>`).join('')}</div></div>
+ <div class="card"><h2>По темам</h2>${Object.keys(st.tp).map(k=>`<div class="line"><span>${esc(k)}</span><b class="${st.tp[k][0]===st.tp[k][1]?'good':'err'}">${st.tp[k][0]} / ${st.tp[k][1]}</b></div>`).join('')}</div>`;
+ if(!forT){h+=`<h2 style="margin-top:20px">Ошибки</h2>`+(st.wrong.length?st.wrong.map(i=>{const q=Q[i],a1=a[i];
+  return `<div class="card"><div class="mut">Вопрос ${i+1}</div><div class="q" style="font-size:16px">${esc(q.q)}</div>
+  <div class="err">Твой ответ: ${a1===4?'не знаю':esc(q.o[ORD[i][a1]])}</div><div class="good">Правильно: ${esc(q.o[0])}</div><div class="mut" style="margin-top:6px">${esc(q.r)}</div></div>`}).join(''):'<div class="card">Ошибок нет</div>')}
+ return h}
+function rS(){let h='';
+ if(S.scr==='start'){h=`<h1>English Placement Test</h1><div class="card"><p>${N} вопросов, примерно 15 минут. В каждом вопросе один правильный ответ.</p><p>Если не знаешь - не угадывай, нажми «Не знаю». Так план занятий получится точнее.</p><p>Ответы посмотрим в конце, вместе.</p><button class="btn" onclick="start()">Начать</button></div>`}
+ else if(S.scr==='q'){const i=S.i,q=Q[i],sel=S.a[i];
+  h=`<div class="mut">Вопрос ${i+1} из ${N}</div><div class="bar"><i style="width:${i/N*100}%"></i></div>
+  <div class="card"><div class="q">${esc(q.q)}</div>
+  ${ORD[i].map((x,k)=>`<button class="opt ${sel===k?'sel':''}" onclick="pick(${k})"><b>${L[k]}</b><span>${esc(q.o[x])}</span></button>`).join('')}
+  <button class="opt ${sel===4?'sel':''}" onclick="pick(4)"><b>?</b><span>Не знаю</span></button></div>
+  <div class="row"><button class="btn sec" onclick="go(-1)" ${i===0?'disabled':''}>Назад</button><button class="btn" onclick="go(1)" ${sel==null?'disabled':''}>${i===N-1?'Завершить':'Дальше'}</button></div>`}
+ else if(S.scr==='done'){const c=codeOf(S.a);
+  h=`<h1>Готово</h1><div class="card"><p>Тест завершен. Скажи преподавателю, что закончила, и отправь ему этот код:</p><div class="code">${c}</div>
+  <button class="btn sec" onclick="copy('${c}',this)">Скопировать код</button></div>
+  <div class="card"><p>Разбор смотрим вместе с преподавателем.</p><button class="btn" onclick="showRes()">Показать разбор</button> <button class="btn sec" onclick="S.scr='q';ssave();rS()">Вернуться к вопросам</button></div>`}
+ else{h=`<h1>Разбор</h1>`+resHTML(S.a,false)+`<p><button class="btn sec" id="rs" onclick="resetS()">Пройти заново</button></p>`}
+ app.innerHTML=`<div class="wrap">${h}</div>`}
+
+/* ---------- преподаватель ---------- */
+let T=LS.get('ept1_t');if(!T||!T.a||T.a.length!==N)T={tab:'plan',a:Array(N).fill(null),oral:{},crit:{},notes:''};
+const tsave=()=>LS.set('ept1_t',T);
+function tab(x){T.tab=x;tsave();rT();window.scrollTo(0,0)}
+function tmark(i,k){T.a[i]=T.a[i]===k?null:k;tsave();rT()}
+function oflag(k){T.oral[k]=!T.oral[k];tsave();rT()}
+function crit(c,v){T.crit[c]=T.crit[c]===v?null:v;tsave();rT()}
+function loadCode(){const v=(document.getElementById('codeIn').value||'').trim();
+ if(v.length!==N||/[^0-4x]/.test(v)){document.getElementById('codeMsg').textContent='Код не подходит: нужно '+N+' символов';return}
+ T.a=v.split('').map(ch=>ch==='x'?null:+ch);tsave();rT()}
+let trst=0;function resetT(){if(!trst){trst=1;document.getElementById('trs').textContent='Нажми еще раз, чтобы стереть все отметки';return}T={tab:'sum',a:Array(N).fill(null),oral:{},crit:{},notes:''};trst=0;tsave();rT()}
+function sumText(){const st=stats(T.a),lines=[];
+ lines.push('Тест: '+st.c+' из '+N+' (отмечено '+st.ans+'), ориентир '+level(st.c));
+ lines.push('По уровням: '+Object.keys(st.lv).sort().map(k=>k+' '+st.lv[k][0]+'/'+st.lv[k][1]).join(', '));
+ const tw=Object.keys(st.tp).filter(k=>st.tp[k][2].length);
+ lines.push('','Темы к проработке (тест):');tw.forEach(k=>lines.push('- '+k+' (вопросы '+st.tp[k][2].join(', ')+')'));if(!tw.length)lines.push('- нет');
+ const ow=[...new Set(ORAL.filter((_,k)=>T.oral[k]).map(o=>o.t))];
+ lines.push('','Темы по устной части:');ow.forEach(k=>lines.push('- '+k));if(!ow.length)lines.push('- нет');
+ lines.push('','Речь:');CRIT.forEach((c,k)=>lines.push('- '+c+': '+(T.crit[k]==null?'-':['слабо','средне','хорошо'][T.crit[k]])));
+ if(T.notes)lines.push('','Заметки:',T.notes);
+ return lines.join('\n')}
+function rT(){const st=stats(T.a);let h='';
+ if(T.tab==='plan')h=PLAN;
+ else if(T.tab==='oral'){h=ORAL.map((o,k)=>`<div class="card"><div><span class="tag">${k+1}</span><span class="tag">${esc(o.t)}</span></div><div class="q" style="font-size:17px">${esc(o.q)}</div><div class="mut">Смотрим: ${esc(o.w)}</div>
+  <button class="opt small ${T.oral[k]?'bad':''}" onclick="oflag(${k})">${T.oral[k]?'Есть ошибки - в план':'Отметить ошибки'}</button></div>`).join('')
+  +`<div class="card"><h2>Оценка речи</h2>${CRIT.map((c,k)=>`<div style="margin:10px 0"><div>${esc(c)}</div>${['слабо','средне','хорошо'].map((n,v)=>`<button class="opt small ${T.crit[k]===v?'sel':''}" onclick="crit(${k},${v})">${n}</button>`).join('')}</div>`).join('')}</div>`}
+ else if(T.tab==='key'){h=`<div class="card"><div class="mut">Отмечай вариант, который она выбрала. Зеленый - правильный. Или вставь ее код после теста.</div>
+  <div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="codeIn" placeholder="код ученицы"><button class="btn" onclick="loadCode()">Ок</button></div><div class="err" id="codeMsg"></div>
+  <div style="margin-top:8px">Отмечено ${st.ans} из ${N}, верно <b>${st.c}</b>, ошибок <b class="err">${st.wrong.length}</b></div></div>`
+  +Q.map((q,i)=>{const a=T.a[i];return `<div class="card"><div><span class="tag">${i+1}</span><span class="tag">${q.l}</span><span class="tag">${esc(q.t)}</span>${a==null?'':a===COR[i]?'<span class="good">верно</span>':'<span class="err">ошибка</span>'}</div>
+  <div class="q" style="font-size:16px">${esc(q.q)}</div>
+  ${ORD[i].map((x,k)=>`<button class="opt ${k===COR[i]?'ok':''} ${a===k&&k!==COR[i]?'bad':''}" onclick="tmark(${i},${k})"><b>${L[k]}</b><span>${esc(q.o[x])}${a===k?' &larr; ее ответ':''}</span></button>`).join('')}
+  <button class="opt small ${a===4?'bad':''}" onclick="tmark(${i},4)">? Не знаю</button><div class="mut">${esc(q.r)}</div></div>`}).join('')}
+ else{h=resHTML(T.a,true)+`<div class="card"><h2>Итог для плана занятий</h2><textarea id="sumT" rows="14" readonly>${esc(sumText())}</textarea><p><button class="btn" onclick="copy(document.getElementById('sumT').value,this)">Скопировать итог</button></p></div>
+  <div class="card"><h2>Заметки</h2><textarea rows="5" placeholder="что заметил на уроке" oninput="T.notes=this.value;tsave()" onblur="rT()">${esc(T.notes)}</textarea></div>
+  <p><button class="btn sec" id="trs" onclick="resetT()">Сбросить все отметки</button></p>`}
+ app.innerHTML=`<div class="wrap"><div class="tabs">${[['plan','План'],['oral','Устно'],['key','Ключ'],['sum','Итог']].map(t=>`<button class="${T.tab===t[0]?'on':''}" onclick="tab('${t[0]}')">${t[1]}</button>`).join('')}</div>${h}</div>`}
+
+teacher?rT():rS();
+</script>
+</body>
+</html>
