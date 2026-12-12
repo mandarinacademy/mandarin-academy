@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка: даты, дни недели и 请</title>
+<style>
+:root{
+  --bg:#fff8ee; --card:#ffffff; --ink:#2b2a33; --soft:#6f6c7a; --line:#f0e3cf;
+  --main:#ff6b5e; --main-d:#e4493c; --sun:#ffc843; --mint:#19b394; --mint-bg:#e3f8f2;
+  --bad:#e5484d; --bad-bg:#ffecec; --blue:#4a7dff; --blue-bg:#eaf0ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+.zh,ruby{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+ruby{font-size:1.3em;ruby-position:over;margin:0 1px}
+rt{font-size:.5em;color:var(--main-d);font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-weight:600;letter-spacing:0}
+body.nopy rt{display:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 80px}
+header{padding:26px 0 8px;text-align:center}
+header .tag{display:inline-block;background:var(--sun);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+h1{font-size:30px;line-height:1.2;margin:12px 0 6px}
+header p{margin:0 auto;color:var(--soft);max-width:520px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,248,238,.95);backdrop-filter:blur(6px);
+  border-bottom:2px solid var(--line);margin:14px -14px 18px;padding:8px 14px}
+.top .row{display:flex;gap:8px;align-items:center}
+.bar{flex:1;height:14px;background:#f3e6d2;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--main));border-radius:999px;transition:width .3s}
+.top small{font-weight:700;color:var(--soft);white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);
+  border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
+.nav a.done{background:var(--mint-bg);border-color:var(--mint);color:#0b7a64}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{border:0;border-radius:14px;padding:11px 20px;font-weight:800;background:var(--main);color:#fff;box-shadow:0 4px 0 var(--main-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--main-d)}
+.btn.ghost{background:#fff;color:var(--soft);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn.small{padding:6px 12px;font-size:14px;border-radius:12px}
+section{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 16px;margin:0 0 18px;scroll-margin-top:110px}
+section h2{margin:0 0 4px;font-size:21px;line-height:1.25}
+section h2 .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;font-size:16px;margin-right:8px;vertical-align:2px}
+.hint{color:var(--soft);margin:0 0 12px;font-size:15.5px}
+.item{border-top:2px dashed var(--line);padding:14px 0 12px}
+.item:first-of-type{border-top:0}
+.q{font-size:18px;margin-bottom:8px}
+.q .num{color:var(--soft);font-weight:700;margin-right:6px;font-size:15px}
+.ru{font-weight:700}
+.blank{display:inline-block;min-width:54px;border-bottom:3px solid var(--main);text-align:center;margin:0 3px;color:var(--blue);vertical-align:bottom;min-height:1.6em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:2px solid #e6d8c2;border-bottom-width:4px;border-radius:14px;padding:6px 14px;min-height:44px;font-weight:600}
+.chip.on{background:var(--blue-bg);border-color:var(--blue)}
+.chip.right{background:var(--mint-bg);border-color:var(--mint)}
+.chip.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.chip:disabled{cursor:default;opacity:1;color:inherit}
+.slot{min-height:58px;border:2px dashed #e0cfb4;border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#fffdf8;align-items:center}
+.slot:empty::before{content:"нажимай на слова ниже";color:#b9ab94;font-size:14px;padding-left:6px}
+.chip.used{visibility:hidden}
+.opts.gone{display:none}
+.w{white-space:nowrap}
+.fb{margin-top:8px;border-radius:12px;padding:8px 12px;font-size:15.5px}
+.fb.ok{background:var(--mint-bg);color:#0b6e5b}
+.fb.no{background:var(--bad-bg);color:#8f2226}
+.fb ruby{font-size:1.15em}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.score{font-weight:800;font-size:17px}
+.cheat{background:#fffaf0}
+.cheat .rule{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0}
+.cheat .rule b.t{display:block;margin-bottom:2px}
+.cheat .ex{display:block;margin-top:4px}
+.cheat .x{color:var(--bad);font-weight:700}
+.text{background:#fffaf0;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:18px;line-height:2.1;margin-bottom:6px}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid #e6d8c2;border-radius:12px;padding:9px 12px;background:#fffdf8;color:inherit}
+textarea{min-height:46px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.free label{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.free label span{font-weight:800;color:var(--soft);padding-top:9px;width:18px}
+.stars{font-size:34px;letter-spacing:4px}
+#sumlist{list-style:none;padding:0;margin:10px 0}
+#sumlist li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+#copied{color:#0b7a64;font-weight:700}
+@media(max-width:480px){h1{font-size:25px}body{font-size:16px}section{padding:16px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">Unit 6 · Lesson 2</span>
+  <h1>Домашнее задание<br>Даты, дни недели и <span id="ttl"></span></h1>
+  <p>Делай по порядку. Нажми «Проверить» - и увидишь, что получилось. Ответы сохраняются, можно сделать перерыв и вернуться</p>
+</header>
+
+<div class="top">
+  <div class="row">
+    <div class="bar"><i id="barfill"></i></div>
+    <small id="bartxt">0%</small>
+    <button class="btn ghost small" id="pybtn" type="button">Пиньинь: вкл</button>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+
+<section class="cheat" id="cheat">
+  <h2>📌 Шпаргалка</h2>
+  <p class="hint">Прочитай перед заданиями. Сюда можно подглядывать</p>
+  <div id="cheatbody"></div>
+</section>
+
+<div id="exs"></div>
+
+<section id="sum">
+  <h2>🏆 Итог</h2>
+  <p class="hint">Когда все сделаешь, скопируй результат и отправь преподавателю</p>
+  <label style="display:block;margin-bottom:10px"><b>Твое имя</b><input type="text" id="who" placeholder="Напиши свое имя"></label>
+  <div class="stars" id="stars"></div>
+  <div class="score" id="total"></div>
+  <ul id="sumlist"></ul>
+  <div class="acts">
+    <button class="btn" id="copy" type="button">Скопировать результат для преподавателя</button>
+    <span id="copied"></span>
+  </div>
+  <div class="acts"><button class="btn ghost small" id="wipe" type="button">Начать все заново</button></div>
+</section>
+</div>
+
+<script>
+/* ---------- пиньинь ---------- */
+var PY={"一":"yī","二":"èr","三":"sān","四":"sì","五":"wǔ","六":"liù","七":"qī","八":"bā","九":"jiǔ","十":"shí",
+"月":"yuè","日":"rì","号":"hào","星":"xīng","期":"qī","天":"tiān","今":"jīn","明":"míng","昨":"zuó","年":"nián","去":"qù",
+"上":"shàng","下":"xià","这":"zhè","个":"gè","生":"shēng","真":"zhēn","的":"de","几":"jǐ","我":"wǒ","你":"nǐ","他":"tā","她":"tā",
+"们":"men","吃":"chī","饭":"fàn","厨":"chú","房":"fáng","怎":"zěn","么":"me","样":"yàng","那":"nà","里":"lǐ","中":"zhōng","餐":"cān",
+"好":"hǎo","没":"méi","问":"wèn","题":"tí","打":"dǎ","跟":"gēn","见":"jiàn","面":"miàn","看":"kàn","书":"shū","班":"bān","学":"xué",
+"派":"pài","对":"duì","是":"shì","不":"bù","很":"hěn","高":"gāo","酷":"kù","可":"kě","爱":"ài","兴":"xìng","岁":"suì","妈":"mā",
+"哥":"gē","妹":"mèi","王":"Wáng","玉":"Yù","马":"Mǎ","克":"kè","安":"Ān","娜":"nà","永":"Yǒng","民":"mín","史":"Shǐ","蒂":"dì","夫":"fū",
+"姚":"Yáo","老":"lǎo","师":"shī","医":"yī","家":"jiā","请":"qǐng","和":"hé","篮":"lán","球":"qiú","文":"wén","吗":"ma","朋":"péng","友":"yǒu"};
+var WORDS={"那里":["nà","li"],"上个":["shàng","ge"],"这个":["zhè","ge"],"下个":["xià","ge"],"妈妈":["mā","ma"],"哥哥":["gē","ge"],
+"妹妹":["mèi","mei"],"朋友":["péng","you"],"明天":["míng","tiān"],"姚明":["Yáo","Míng"],"中餐":["Zhōng","cān"],"中文":["Zhōng","wén"]};
+function zh(s){
+  var out="",i=0;
+  while(i<s.length){
+    var two=s.substr(i,2);
+    if(WORDS[two]){out+=rb(two[0],WORDS[two][0])+rb(two[1],WORDS[two][1]);i+=2;continue;}
+    var c=s[i];
+    out+=PY[c]?rb(c,PY[c]):c;i++;
+  }
+  out=out.replace(/(?:<ruby>[^<]<rt>[^<]*<\/rt><\/ruby>)+/g,function(m){return '<span class="w">'+m+'</span>';});
+  return out.replace(/\{\}/g,'<span class="blank"></span>');
+}
+function rb(c,p){return "<ruby>"+c+"<rt>"+p+"</rt></ruby>";}
+
+/* ---------- задания ---------- */
+var OK="✓ Правильно", NO="✗ Ошибка";
+var EX=[
+{t:"Слова: выбери перевод",h:"Что значит это слово?",items:[
+ {q:"今天",o:["вчера","сегодня","завтра"],a:1},
+ {q:"生日",o:["день рождения","неделя","месяц"],a:0},
+ {q:"星期",o:["год","день","неделя"],a:2},
+ {q:"吃饭",o:["читать","кушать","идти"],a:1},
+ {q:"厨房",o:["кухня","вечеринка","книга"],a:0},
+ {q:"派对",o:["работа","еда","вечеринка"],a:2},
+ {q:"见面",o:["встречаться","учиться","играть"],a:0},
+ {q:"看书",o:["идти на работу","читать книгу","есть"],a:1},
+ {q:"好吃",o:["крутой","высокий","вкусный"],a:2},
+ {q:"上班",o:["идти на работу","идти домой","идти на вечеринку"],a:0}
+]},
+{t:"Слова: найди по-китайски",h:"Выбери нужное китайское слово",items:[
+ {q:"<span class='ru'>завтра</span>",o:["昨天","今天","明天"],a:2},
+ {q:"<span class='ru'>вчера</span>",o:["昨天","明天","今天"],a:0},
+ {q:"<span class='ru'>месяц</span>",o:["日","月","年"],a:1},
+ {q:"<span class='ru'>идти</span>",o:["吃","看","去"],a:2},
+ {q:"<span class='ru'>учить</span>",o:["学","打","书"],a:0},
+ {q:"<span class='ru'>в этом году</span>",o:["去年","今年","明年"],a:1,why:"去年 - в прошлом году, 今年 - в этом, 明年 - в следующем"},
+ {q:"<span class='ru'>в следующем месяце</span>",o:["上个月","这个月","下个月"],a:2,why:"上个月 - в прошлом, 这个月 - в этом, 下个月 - в следующем"},
+ {q:"<span class='ru'>китайская еда</span>",o:["中餐","厨房","吃饭"],a:0}
+]},
+{t:"Дни недели и числа",h:"Что должно стоять на месте пропуска?",items:[
+ {q:"星期一、星期二、{}、星期四",o:["星期五","星期三","星期六"],a:1,ru:"понедельник, вторник, среда, четверг"},
+ {q:"星期四、星期五、{}",o:["星期六","星期一","星期三"],a:0,ru:"четверг, пятница, суббота"},
+ {q:"今天星期三，明天{}。",o:["星期二","星期五","星期四"],a:2,ru:"Сегодня среда, завтра четверг"},
+ {q:"今天星期三，昨天{}。",o:["星期二","星期四","星期一"],a:0,ru:"Сегодня среда, вчера был вторник"},
+ {q:"今天星期六，明天{}。",o:["星期五","星期天","星期一"],a:1,ru:"Сегодня суббота, завтра воскресенье"},
+ {q:"今天五月九号，明天五月{}。",o:["八号","十号","九号"],a:1,ru:"Сегодня 9 мая, завтра 10 мая"},
+ {q:"昨天十九号，今天{}。",o:["二十号","十八号","十二号"],a:0,ru:"Вчера было 19-е, сегодня 20-е"}
+]},
+{t:"Даты",h:"Сначала месяц (月), потом число (号)",items:[
+ {q:"<span class='ru'>8 июня</span>",o:["八月六号","六月八号","六号八月"],a:1,why:"Сначала месяц, потом число: 六月 (июнь) + 八号 (8-е)"},
+ {q:"<span class='ru'>1 января</span>",o:["一月一号","一号一月","七月一号"],a:0},
+ {q:"<span class='ru'>30 сентября</span>",o:["九月十三号","三月九号","九月三十号"],a:2,why:"三十 - это 30, а 十三 - это 13"},
+ {q:"<span class='ru'>Расставь даты по порядку: от самой ранней до самой поздней</span>",
+  tiles:["八月二十号","三月十号","六月十九号","四月三十号","八月四号","三月二十八号"],
+  ans:["三月十号三月二十八号四月三十号六月十九号八月四号八月二十号"],sep:" → ",
+  why:"Сначала смотрим на месяц, потом на число: 10 марта, 28 марта, 30 апреля, 19 июня, 4 августа, 20 августа"}
+]},
+{t:"Вставь подходящее слово",h:"Выбери слово для пропуска",items:[
+ {q:"今天{}星期五。",o:["很","是","请"],a:1,ru:"Сегодня пятница"},
+ {q:"他妈妈四十{}。",o:["岁","号","月"],a:0,ru:"Его маме 40 лет"},
+ {q:"她哥哥{}高。",o:["是","跟","很"],a:2,ru:"Ее брат очень высокий",why:"Перед словами «какой?» ставим 很, а не 是"},
+ {q:"今天几月几{}？",o:["岁","号","个"],a:1,ru:"Какое сегодня число?"},
+ {q:"我{}朋友见面。",o:["跟","很","几"],a:0,ru:"Я встречаюсь с другом"},
+ {q:"中餐{}很好吃！",o:["那里","几","真的"],a:2,ru:"Китайская еда правда очень вкусная!"},
+ {q:"你{}岁？",o:["很","几","去"],a:1,ru:"Сколько тебе лет?"},
+ {q:"我们去吃中餐，{}？",o:["怎么样","没问题","那里"],a:0,ru:"Пойдем поедим китайской еды, как тебе?"}
+]},
+{t:"5 слов - 5 предложений (действия)",h:"Каждое слово подходит только к одному предложению",bank:["吃","看","去","打","学"],items:[
+ {q:"我{}中餐。",a:0,ru:"Я ем китайскую еду"},
+ {q:"她{}书。",a:1,ru:"Она читает книгу"},
+ {q:"我们{}派对。",a:2,ru:"Мы идем на вечеринку"},
+ {q:"他{}篮球。",a:3,ru:"Он играет в баскетбол"},
+ {q:"我{}中文。",a:4,ru:"Я учу китайский"}
+]},
+{t:"5 слов - 5 предложений (грамматика)",h:"Каждое слово подходит только к одному предложению",bank:["岁","请","是","很","跟"],items:[
+ {q:"王玉{}我去派对。",a:1,ru:"Ван Юй приглашает меня на вечеринку"},
+ {q:"我{}马克见面。",a:4,ru:"Я встречаюсь с Марком"},
+ {q:"中餐{}好吃。",a:3,ru:"Китайская еда очень вкусная"},
+ {q:"今天{}十六号。",a:2,ru:"Сегодня 16-е число"},
+ {q:"我妹妹八{}。",a:0,ru:"Моей младшей сестре 8 лет"}
+]},
+{t:"Правильно или ошибка?",h:"Прочитай предложение и реши, правильно ли оно написано",items:[
+ {q:"她妹妹很可爱！",o:[OK,NO],a:0,ru:"Ее младшая сестра очень милая!"},
+ {q:"今天是十六号。",o:[OK,NO],a:0,ru:"Сегодня 16-е число"},
+ {q:"王医生是三十岁。",o:[OK,NO],a:1,why:"Про возраст говорим без 是: 王医生三十岁"},
+ {q:"今天星期一。",o:[OK,NO],a:0,ru:"Сегодня понедельник. Про день недели можно и с 是, и без"},
+ {q:"我不高兴。",o:[OK,NO],a:0,ru:"Я не рад"},
+ {q:"她哥哥是很高。",o:[OK,NO],a:1,why:"Перед 很高 не нужно 是: 她哥哥很高"},
+ {q:"今天八号六月。",o:[OK,NO],a:1,why:"Сначала месяц, потом число: 今天六月八号"},
+ {q:"我请老师吃饭。",o:[OK,NO],a:0,ru:"Я приглашаю учителя поесть"}
+]},
+{t:"Переведи на русский",h:"Выбери правильный перевод",items:[
+ {q:"明天是我的生日。",o:["Вчера был мой день рождения","Сегодня мой день рождения","Завтра мой день рождения"],a:2},
+ {q:"今天几月几号？",o:["Какое сегодня число?","Какой сегодня день недели?","Сколько тебе лет?"],a:0},
+ {q:"没问题！",o:["Очень вкусно!","Без проблем!","Как тебе?"],a:1},
+ {q:"我跟朋友见面。",o:["Я иду к другу домой","Я приглашаю друга","Я встречаюсь с другом"],a:2},
+ {q:"妈妈去上班。",o:["Мама идет на работу","Мама идет на кухню","Мама читает книгу"],a:0},
+ {q:"下个月是七月。",o:["В прошлом месяце был июль","В следующем месяце июль","В этом месяце июль"],a:1}
+]},
+{t:"Собери предложение по-китайски",h:"Нажимай на слова по порядку. Осторожно: есть лишние слова!",items:[
+ {q:"<span class='ru'>Сегодня пятница</span>",tiles:["星期五","星期四","今天","是"],ans:["今天星期五","今天是星期五"]},
+ {q:"<span class='ru'>Его маме 40 лет</span>",tiles:["岁","是","他","四十","妈妈"],ans:["他妈妈四十岁"],why:"Про возраст говорим без 是"},
+ {q:"<span class='ru'>Яо Мин правда очень крутой!</span>",tiles:["很","姚明","是","酷","真的"],ans:["姚明真的很酷"],why:"Перед 很酷 не нужно 是"},
+ {q:"<span class='ru'>Ее брат очень высокий</span>",tiles:["高","是","哥哥","她","很"],ans:["她哥哥很高"],why:"Перед 很高 не нужно 是"},
+ {q:"<span class='ru'>Какое сегодня число?</span>",tiles:["几号","几岁","今天","几月"],ans:["今天几月几号","今天几号"]},
+ {q:"<span class='ru'>Завтра суббота</span>",tiles:["昨天","星期六","是","明天"],ans:["明天星期六","明天是星期六"]},
+ {q:"<span class='ru'>Я встречаюсь с другом</span>",tiles:["见面","请","我","朋友","跟"],ans:["我跟朋友见面"],why:"Порядок такой: я + 跟 + друг + 见面"}
+]},
+{t:"Предложения с 请",h:"Кто + 请 + кого + что делать. Собери предложение",items:[
+ {q:"<span class='ru'>Ван Юй приглашает меня на вечеринку</span>",tiles:["去派对","我","王玉","请"],ans:["王玉请我去派对"]},
+ {q:"<span class='ru'>Марк приглашает учителя поесть</span>",tiles:["老师","吃饭","请","马克"],ans:["马克请老师吃饭"]},
+ {q:"<span class='ru'>Анна приглашает Юнмина к себе домой</span>",tiles:["请","永民","去她家","安娜"],ans:["安娜请永民去她家"]},
+ {q:"<span class='ru'>Стив приглашает Ван Юй поесть китайской еды</span>",tiles:["王玉","吃中餐","史蒂夫","请"],ans:["史蒂夫请王玉吃中餐"]}
+]},
+{t:"Прочитай текст и ответь на вопросы",h:"",text:"今天是六月十号，星期六。今天是王玉的生日，她十岁。王玉请马克和安娜去派对。他们吃中餐。中餐真的很好吃！明天是星期天。王玉跟安娜见面，她们去打篮球。",items:[
+ {q:"<span class='ru'>Какое сегодня число?</span>",o:["6 октября","10 июня","10 июля"],a:1,why:"六月十号 - 10 июня"},
+ {q:"<span class='ru'>Какой сегодня день недели?</span>",o:["суббота","воскресенье","пятница"],a:0,why:"星期六 - суббота"},
+ {q:"<span class='ru'>Сколько лет Ван Юй?</span>",o:["6 лет","16 лет","10 лет"],a:2,why:"她十岁 - ей 10 лет"},
+ {q:"<span class='ru'>Кого Ван Юй приглашает на вечеринку?</span>",o:["Марка и Анну","учителя","Стива и Юнмина"],a:0,why:"王玉请马克和安娜去派对"},
+ {q:"<span class='ru'>Что они едят?</span>",o:["торт","китайскую еду","ничего не едят"],a:1,why:"他们吃中餐"},
+ {q:"<span class='ru'>Что Ван Юй и Анна делают завтра?</span>",o:["читают книгу","идут на работу","играют в баскетбол"],a:2,why:"她们去打篮球"}
+]},
+{t:"Напиши сам",h:"Это задание проверит преподаватель. Можно писать иероглифами или пиньинем. Если удобнее - напиши в тетради и отправь фото",free:[
+ {title:"Два предложения с 请 про себя",ex:"我请朋友吃饭。",n:2},
+ {title:"Шесть предложений: что ты делаешь сегодня, завтра и в другие дни",ex:"明天我看书。星期六我跟朋友见面。",n:6}
+]}
+];
+
+/* ---------- состояние ---------- */
+var KEY="ma-hw-unit6-lesson2-v1";
+var S={a:{},chk:{},free:{},who:"",py:true};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k];}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+function opts(ex,it){return ex.bank||it.o;}
+function isOk(ex,it,id){
+  var v=S.a[id];
+  if(it.tiles){return !!v&&it.ans.indexOf(v.map(function(i){return it.tiles[i];}).join(""))>=0;}
+  return v===it.a;
+}
+function answered(it,id){var v=S.a[id];return it.tiles?!!(v&&v.length):v!==undefined&&v!==null;}
+
+/* ---------- отрисовка ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function renderEx(e){
+  var ex=EX[e],el=document.getElementById("e"+e),chk=!!S.chk[e];
+  var h='<h2><span class="n">'+(e+1)+'</span>'+ex.t+'</h2>'+(ex.h?'<p class="hint">'+ex.h+'</p>':'');
+  if(ex.text)h+='<div class="text">'+zh(ex.text)+'</div>';
+  if(ex.free){
+    h+='<div class="free">';
+    ex.free.forEach(function(f,fi){
+      h+='<div class="item"><div class="q"><b>'+f.title+'</b><br><span class="hint">Например: '+zh(f.ex)+'</span></div>';
+      for(var k=0;k<f.n;k++){var id=e+"_"+fi+"_"+k;
+        h+='<label><span>'+(k+1)+'</span><textarea rows="1" data-free="'+id+'">'+esc(S.free[id]||"")+'</textarea></label>';}
+      h+='</div>';
+    });
+    el.innerHTML=h+'</div>';return;
+  }
+  var good=0;
+  ex.items.forEach(function(it,i){
+    var id=e+"_"+i,v=S.a[id],ok=isOk(ex,it,id);if(ok)good++;
+    h+='<div class="item"><div class="q"><span class="num">'+(i+1)+'.</span>';
+    if(it.tiles){
+      h+=it.q+'</div><div class="slot">';
+      (v||[]).forEach(function(ti,pos){h+='<button type="button" class="chip on" '+(chk?'disabled':'')+' data-un="'+id+'" data-pos="'+pos+'">'+zh(it.tiles[ti])+'</button>';});
+      h+='</div><div class="opts'+(chk?' gone':'')+'">';
+      it.tiles.forEach(function(t,ti){var used=(v||[]).indexOf(ti)>=0;
+        h+='<button type="button" class="chip'+(used?' used':'')+'" '+(chk||used?'disabled':'')+' data-tile="'+id+'" data-i="'+ti+'">'+zh(t)+'</button>';});
+      h+='</div>';
+    }else{
+      var o=opts(ex,it),qh=zh(it.q);
+      if(v!==undefined&&v!==null)qh=qh.replace('<span class="blank"></span>','<span class="blank">'+zh(o[v])+'</span>');
+      h+=qh+'</div><div class="opts">';
+      o.forEach(function(t,oi){var c="chip";
+        if(chk){if(oi===it.a)c+=" right";else if(oi===v)c+=" wrong";}else if(oi===v)c+=" on";
+        h+='<button type="button" class="'+c+'" '+(chk?'disabled':'')+' data-pick="'+id+'" data-i="'+oi+'">'+zh(t)+'</button>';});
+      h+='</div>';
+    }
+    if(chk){
+      var extra=(it.why||it.ru)?' <span>'+(it.why?zh(it.why):it.ru)+'</span>':'';
+      if(ok)h+='<div class="fb ok">✅ Верно!'+(it.ru?' '+it.ru:'')+'</div>';
+      else{
+        var right=it.tiles?zh(it.ans[0].length&&it.sep?orderStr(it):it.ans[0]):zh(opts(ex,it)[it.a]);
+        h+='<div class="fb no">'+(answered(it,id)?'❌ Не совсем.':'❔ Нет ответа.')+' Правильно: <b>'+right+'</b>.'+extra+'</div>';
+      }
+    }
+    h+='</div>';
+  });
+  h+='<div class="acts">';
+  if(chk)h+='<span class="score">'+(good===ex.items.length?'🌟 ':'')+good+' из '+ex.items.length+'</span><button type="button" class="btn ghost" data-reset="'+e+'">Попробовать еще раз</button>';
+  else h+='<button type="button" class="btn" data-check="'+e+'">Проверить</button><button type="button" class="btn ghost" data-reset="'+e+'">Сбросить</button>';
+  el.innerHTML=h+'</div>';
+}
+function orderStr(it){ // для задания «по порядку» показываем ответ через стрелки
+  var rest=it.ans[0],out=[];
+  while(rest.length){var hit=null;it.tiles.forEach(function(t){if(rest.indexOf(t)===0&&(!hit||t.length>hit.length))hit=t;});
+    if(!hit)return it.ans[0];out.push(hit);rest=rest.slice(hit.length);}
+  return out.join(it.sep);
+}
+function scoreOf(e){var ex=EX[e],g=0;if(ex.free)return null;ex.items.forEach(function(it,i){if(isOk(ex,it,e+"_"+i))g++;});return g;}
+function renderSum(){
+  var got=0,all=0,done=0,cnt=0,li="";
+  EX.forEach(function(ex,e){
+    var a=document.querySelector('#nav a[data-e="'+e+'"]');
+    if(ex.free){var n=0,m=0;ex.free.forEach(function(f,fi){for(var k=0;k<f.n;k++){m++;if((S.free[e+"_"+fi+"_"+k]||"").trim())n++;}});
+      li+='<li><span>'+(e+1)+'. '+ex.t+'</span><b>'+n+' из '+m+' написано</b></li>';if(a)a.className=n===m?"done":"";return;}
+    cnt++;all+=ex.items.length;
+    if(S.chk[e]){done++;var g=scoreOf(e);got+=g;li+='<li><span>'+(e+1)+'. '+ex.t+'</span><b>'+g+' из '+ex.items.length+'</b></li>';}
+    else li+='<li><span>'+(e+1)+'. '+ex.t+'</span><span style="color:var(--soft)">еще не проверено</span></li>';
+    if(a)a.className=S.chk[e]?"done":"";
+  });
+  var pct=Math.round(done/cnt*100);
+  document.getElementById("barfill").style.width=pct+"%";
+  document.getElementById("bartxt").textContent=done+" из "+cnt;
+  document.getElementById("sumlist").innerHTML=li;
+  document.getElementById("total").textContent="Правильных ответов: "+got+" из "+all;
+  var st=done?Math.max(1,Math.round(got/all*5)):0;
+  document.getElementById("stars").textContent=st?"⭐".repeat(st)+"☆".repeat(5-st):"";
+}
+function resultText(){
+  var L=["Домашка Unit 6 Lesson 2: даты, дни недели, 请",(S.who?"Ученик: "+S.who:""),""],got=0,all=0;
+  EX.forEach(function(ex,e){
+    if(ex.free){L.push((e+1)+". "+ex.t+":");ex.free.forEach(function(f,fi){L.push("  "+f.title);
+      for(var k=0;k<f.n;k++)L.push("   "+(k+1)+") "+((S.free[e+"_"+fi+"_"+k]||"").trim()||"-"));});return;}
+    all+=ex.items.length;
+    if(S.chk[e]){var g=scoreOf(e);got+=g;var bad=[];ex.items.forEach(function(it,i){if(!isOk(ex,it,e+"_"+i))bad.push(i+1);});
+      L.push((e+1)+". "+ex.t+": "+g+"/"+ex.items.length+(bad.length?" (ошибки: "+bad.join(", ")+")":""));}
+    else L.push((e+1)+". "+ex.t+": не сделано");
+  });
+  L.splice(2,0,"Всего: "+got+" из "+all);
+  return L.filter(function(x,i){return !(i===1&&!x);}).join("\n");
+}
+
+/* ---------- запуск ---------- */
+function init(){
+  load();
+  document.getElementById("ttl").innerHTML=zh("请");
+  document.getElementById("cheatbody").innerHTML=[
+   ["Дата","Сначала месяц, потом число: месяц + 月, число + 号","六月八号 - 8 июня"],
+   ["День недели","星期 + цифра. Воскресенье - 星期天","星期一 - понедельник, 星期五 - пятница"],
+   ["Сегодня...","Про дату и день недели можно с 是 и без него","今天是星期五。 = 今天星期五。"],
+   ["Возраст","Число + 岁. Слово 是 не нужно!","他妈妈四十岁。 <span class='x'>✗</span> <s>他妈妈是四十岁</s>"],
+   ["Какой?","Перед словами «высокий, крутой, вкусный» ставим 很, а не 是","她哥哥很高。 <span class='x'>✗</span> <s>她哥哥是很高</s>"],
+   ["请 - приглашать","Кто + 请 + кого + что делать","王玉请我去派对。 - Ван Юй приглашает меня на вечеринку"],
+   ["跟 - с кем-то","Я + 跟 + кто + действие","我跟朋友见面。 - Я встречаюсь с другом"]
+  ].map(function(r){return '<div class="rule"><b class="t">'+zh(r[0])+'</b>'+zh(r[1])+'<span class="ex">'+zh(r[2])+'</span></div>';}).join("");
+  var box=document.getElementById("exs"),nav='<a href="#cheat">📌</a>';
+  EX.forEach(function(ex,e){var s=document.createElement("section");s.id="e"+e;box.appendChild(s);nav+='<a href="#e'+e+'" data-e="'+e+'">'+(e+1)+'</a>';});
+  document.getElementById("nav").innerHTML=nav+'<a href="#sum">🏆</a>';
+  EX.forEach(function(_,e){renderEx(e);});
+  var who=document.getElementById("who");who.value=S.who||"";
+  who.addEventListener("input",function(){S.who=who.value;save();});
+  setPy();renderSum();
+
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest("button");if(!b)return;var d=b.dataset,e;
+    if(d.pick){S.a[d.pick]=+d.i;e=+d.pick.split("_")[0];}
+    else if(d.tile){(S.a[d.tile]=S.a[d.tile]||[]).push(+d.i);e=+d.tile.split("_")[0];}
+    else if(d.un){S.a[d.un].splice(+d.pos,1);e=+d.un.split("_")[0];}
+    else if(d.check){e=+d.check;S.chk[e]=true;}
+    else if(d.reset){e=+d.reset;delete S.chk[e];EX[e].items.forEach(function(_,i){delete S.a[e+"_"+i];});}
+    else if(b.id==="pybtn"){S.py=!S.py;setPy();save();return;}
+    else if(b.id==="copy"){copyText(resultText());return;}
+    else if(b.id==="wipe"){
+      if(b.dataset.sure){S.a={};S.chk={};S.free={};save();EX.forEach(function(_,i){renderEx(i);});renderSum();b.textContent="Начать все заново";delete b.dataset.sure;}
+      else{b.dataset.sure="1";b.textContent="Точно стереть все ответы? Нажми еще раз";}
+      return;}
+    else return;
+    save();renderEx(e);renderSum();
+    if(d.check||d.reset)document.getElementById("e"+e).scrollIntoView({block:"start"});
+  });
+  document.addEventListener("input",function(ev){var t=ev.target;if(t.dataset&&t.dataset.free){S.free[t.dataset.free]=t.value;save();renderSum();}});
+}
+function setPy(){document.body.classList.toggle("nopy",!S.py);document.getElementById("pybtn").textContent="Пиньинь: "+(S.py?"вкл":"выкл");}
+function copyText(t){
+  var out=document.getElementById("copied");
+  function done(){out.textContent="Скопировано! Теперь вставь в сообщение преподавателю";}
+  function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){out.textContent="Не получилось скопировать";}document.body.removeChild(ta);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fallback);else fallback();
+}
+if(typeof document!=="undefined")init();
+else module.exports={EX:EX,PY:PY,zh:zh,orderStr:orderStr};
+</script>
+</body>
+</html>
