@@ -715,14 +715,20 @@ $$('.it.ls').forEach(box => {
   }));
 });
 let AU = null, AUbtn = null;
-const stopAu = () => { if (AU) AU.pause(); if (AUbtn) { AUbtn.classList.remove('on'); $('.pl', AUbtn).textContent = 'Слушать'; } AUbtn = null; };
+const auLabel = (btn, t) => { $('.pl', btn).textContent = t; };
+const stopAu = () => { if (AU) { AU.pause(); AU = null; } if (AUbtn) { AUbtn.classList.remove('on'); auLabel(AUbtn, 'Слушать'); } AUbtn = null; };
 $$('.it.ls .play').forEach(btn => btn.addEventListener('click', () => {
   if (AUbtn === btn) { stopAu(); return; }
   stopAu();
-  AU = new Audio(btn.dataset.src);
-  AU.playbackRate = st.slow ? 0.8 : 1;
-  AU.addEventListener('ended', stopAu);
-  AU.play().then(() => { AUbtn = btn; btn.classList.add('on'); $('.pl', btn).textContent = 'Стоп'; }).catch(() => { $('.pl', btn).textContent = 'Не играет'; });
+  const a = new Audio(btn.dataset.src);
+  AU = a; AUbtn = btn;
+  btn.classList.add('on'); auLabel(btn, 'Загрузка…');
+  a.playbackRate = st.slow ? 0.8 : 1;
+  a.addEventListener('playing', () => { if (AU === a) auLabel(btn, 'Стоп'); });
+  a.addEventListener('ended', () => { if (AU === a) stopAu(); });
+  a.addEventListener('error', () => { if (AU === a) { stopAu(); auLabel(btn, 'Не играет, нажми еще раз'); } });
+  const p = a.play();
+  if (p && p.catch) p.catch(() => { if (AU === a) { stopAu(); auLabel(btn, 'Не играет, нажми еще раз'); } });
 }));
 
 setPy(!!st.py);
