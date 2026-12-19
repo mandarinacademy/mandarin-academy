@@ -82,10 +82,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gone{display:none}
 .fb{margin-top:10px;border-radius:12px;padding:10px 14px;font-size:15.5px;border-left:4px solid}
 .fb.ok{background:var(--okbg);border-color:var(--ok)}
-.fb.no{background:var(--wrbg);border-color:var(--wr)}
+.fb.er{background:var(--wrbg);border-color:var(--wr)}
 .fb p{margin:2px 0}
 .fb .v{font-weight:700}
-.fb.ok .v{color:var(--ok)}.fb.no .v{color:var(--wr)}
+.fb.ok .v{color:var(--ok)}.fb.er .v{color:var(--wr)}
 .fb b.l{font-weight:700}
 .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .btn{height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--acc);background:var(--acc);color:var(--bg);font:700 15.5px var(--ru)}
@@ -205,7 +205,7 @@ function renderEx(e){
     }
     if(chk){
       var right=it.k==="t"?it.show:(ex.bank||it.o)[it.a];
-      h+='<div class="fb '+(ok?'ok':'no')+'"><p class="v">'+(ok?'Верно':(has(it,id)?'Не совсем':'Нет ответа'))+(ok?'':' · правильно: '+right)+'</p>'
+      h+='<div class="fb '+(ok?'ok':'er')+'"><p class="v">'+(ok?'Верно':(has(it,id)?'Не совсем':'Нет ответа'))+(ok?'':' · правильно: '+right)+'</p>'
         +(it.ru?'<p><b class="l">'+(it.lab||'Перевод')+':</b> '+it.ru+'</p>':'')+(it.ex?'<p><b class="l">Объяснение:</b> '+it.ex+'</p>':'')+'</div>';
     }
     h+='</div></div>';
